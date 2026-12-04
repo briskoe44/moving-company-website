@@ -27,33 +27,98 @@ function writeBookings(bookings) {
   fs.writeFileSync(BOOKINGS_FILE, JSON.stringify(bookings, null, 2));
 }
 
-// Public config for frontend
+// Public config
 app.get('/api/config', (req, res) => {
   res.json({
-    companyName: process.env.COMPANY_NAME || 'Apex Moving & Logistics',
+    companyName: process.env.COMPANY_NAME || 'QUDRA',
+    companyTagline: process.env.COMPANY_TAGLINE || 'MOVING & HOME LOGISTICS',
     companyPhone: process.env.COMPANY_PHONE || '(800) 555-0199',
-    companyEmail: process.env.COMPANY_EMAIL || 'dispatch@apexmoving.example.com'
+    companyEmail: process.env.COMPANY_EMAIL || 'dispatch@qudra.example.com'
   });
 });
 
-// Server-side address geocoding + driving distance calculation (no API key required)
+// Live Address Autocomplete (works immediately with zero API keys; uses Google Places if GOOGLE_MAPS_API_KEY is set)
+app.get('/api/autocomplete', async (req, res) => {
+  const q = (req.query.q || '').trim();
+  if (q.length < 3) return res.json({ suggestions: [] });
+
+  try {
+    // Optional Google Places API support if user adds GOOGLE_MAPS_API_KEY in Railway
+    if (process.env.GOOGLE_MAPS_API_KEY) {
+      const gUrl = `https://maps.googleapis.com/maps/api/place/autocomplete/json?input=${encodeURIComponent(q)}&types=address&components=country:us&key=${process.env.GOOGLE_MAPS_API_KEY}`;
+      const gRes = await fetch(gUrl);
+      if (gRes.ok) {
+        const gData = await gRes.json();
+        if (Array.isArray(gData.predictions) && gData.predictions.length > 0) {
+          return res.json({
+            suggestions: gData.predictions.slice(0, 5).map(p => ({
+              label: p.description,
+              placeId: p.place_id
+            }))
+          });
+        }
+      }
+    }
+
+    // Free, instant OpenStreetMap Photon geocoder (no API key required)
+    const photonUrl = `https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=6&lang=en`;
+    const response = await fetch(photonUrl, {
+      headers: { 'User-Agent': 'QudraMovingApp/3.0' }
+    });
+    if (!response.ok) return res.json({ suggestions: [] });
+
+    const data = await response.json();
+    const features = Array.isArray(data.features) ? data.features : [];
+
+    const suggestions = [];
+    const seen = new Set();
+
+    for (const f of features) {
+      const p = f.properties || {};
+      if (p.countrycode && p.countrycode.toUpperCase() !== 'US') continue;
+
+      const street = [p.housenumber, p.street || p.name].filter(Boolean).join(' ');
+      const city = p.city || p.town || p.village || p.county || '';
+      const state = p.state || '';
+      const zip = p.postcode || '';
+
+      const parts = [street, city, [state, zip].filter(Boolean).join(' ')].filter(Boolean);
+      const label = parts.join(', ');
+
+      if (label && !seen.has(label)) {
+        seen.add(label);
+        suggestions.push({
+          label,
+          lat: f.geometry?.coordinates?.[1] ?? null,
+          lon: f.geometry?.coordinates?.[0] ?? null
+        });
+      }
+      if (suggestions.length >= 5) break;
+    }
+
+    res.json({ suggestions });
+  } catch (err) {
+    res.json({ suggestions: [] });
+  }
+});
+
+// Geocode helper for distance calculation
 async function geocodeAddress(query) {
   const url = 'https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&q=' + encodeURIComponent(query);
   const response = await fetch(url, {
-    headers: { 'User-Agent': 'MovingCompanyQuoteEngine/2.0' }
+    headers: { 'User-Agent': 'QudraMovingApp/3.0' }
   });
   if (!response.ok) return null;
   const results = await response.json();
   if (!Array.isArray(results) || results.length === 0) return null;
   return {
     lat: parseFloat(results[0].lat),
-    lon: parseFloat(results[0].lon),
-    displayName: results[0].display_name
+    lon: parseFloat(results[0].lon)
   };
 }
 
 function haversineMiles(lat1, lon1, lat2, lon2) {
-  const R = 3958.8; // Earth radius in miles
+  const R = 3958.8;
   const toRad = (deg) => (deg * Math.PI) / 180;
   const dLat = toRad(lat2 - lat1);
   const dLon = toRad(lon2 - lon1);
@@ -61,31 +126,26 @@ function haversineMiles(lat1, lon1, lat2, lon2) {
     Math.sin(dLat / 2) * Math.sin(dLat / 2) +
     Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
     Math.sin(dLon / 2) * Math.sin(dLon / 2);
-  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-  return R * c;
+  return R * (2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
 }
 
 app.post('/api/distance', async (req, res) => {
   try {
-    const { origin, destination } = req.body || {};
-    if (!origin || !destination || origin.trim().length < 5 || destination.trim().length < 5) {
-      return res.status(400).json({ error: 'Enter both pickup and drop-off addresses.' });
-    }
+    const { origin, destination, originCoords, destCoords } = req.body || {};
+    let origGeo = originCoords && originCoords.lat ? originCoords : null;
+    let destGeo = destCoords && destCoords.lat ? destCoords : null;
 
-    const [origGeo, destGeo] = await Promise.all([
-      geocodeAddress(origin),
-      geocodeAddress(destination)
-    ]);
+    if (!origGeo && origin && origin.trim().length >= 5) {
+      origGeo = await geocodeAddress(origin);
+    }
+    if (!destGeo && destination && destination.trim().length >= 5) {
+      destGeo = await geocodeAddress(destination);
+    }
 
     if (!origGeo || !destGeo) {
-      return res.json({
-        miles: null,
-        estimated: false,
-        message: 'Could not pinpoint one of the addresses automatically—you can still adjust miles manually.'
-      });
+      return res.json({ miles: null, estimated: false });
     }
 
-    // Try OSRM road routing first for accurate driving miles
     let drivingMiles = null;
     try {
       const osrmUrl = `https://router.project-osrm.org/route/v1/driving/${origGeo.lon},${origGeo.lat};${destGeo.lon},${destGeo.lat}?overview=false`;
@@ -96,73 +156,69 @@ app.post('/api/distance', async (req, res) => {
           drivingMiles = Math.max(1, Math.round(routeData.routes[0].distance * 0.000621371));
         }
       }
-    } catch (_) {
-      // Fallback to straight-line * 1.22 road factor
-    }
+    } catch (_) {}
 
     if (!drivingMiles) {
       const straight = haversineMiles(origGeo.lat, origGeo.lon, destGeo.lat, destGeo.lon);
       drivingMiles = Math.max(1, Math.round(straight * 1.22));
     }
 
-    res.json({
-      miles: drivingMiles,
-      estimated: true
-    });
+    res.json({ miles: drivingMiles, estimated: true });
   } catch (err) {
     res.json({ miles: null, estimated: false });
   }
 });
 
-// Authoritative server-side quote calculation matching every UI option
+// Market-beating QUDRA pricing (beats $129/hr 3-hr minimum competitors)
 const SPECIALTY_PRICES = {
-  over200: { label: 'Item Over 200 lbs', price: 150 },
-  piano_upright: { label: 'Piano - Upright', price: 350 },
-  safe_small: { label: 'Safe - Small', price: 350 },
-  pool_table: { label: 'Pool Table', price: 400 },
-  piano_grand: { label: 'Piano - Grand', price: 600 },
-  safe_large: { label: 'Safe - Large', price: 600 }
+  over200: { label: 'Item Over 200 lbs', price: 125 },
+  piano_upright: { label: 'Piano - Upright', price: 295 },
+  safe_small: { label: 'Safe - Small', price: 295 },
+  pool_table: { label: 'Pool Table', price: 350 },
+  piano_grand: { label: 'Piano - Grand', price: 525 },
+  safe_large: { label: 'Safe - Large', price: 525 }
 };
 
 const SUPPLY_PRICES = {
-  smallBox: { label: 'Small Box', price: 3 },
-  mediumBox: { label: 'Medium Box', price: 5 },
-  packingTape: { label: 'Packing Tape', price: 5 },
-  largeBox: { label: 'Large Box', price: 7 },
-  movingStraps: { label: 'Moving Straps', price: 10 },
-  bubbleWrap: { label: 'Bubble Wrap', price: 10 },
-  movingBlankets: { label: 'Moving Blankets', price: 15 },
-  shrinkWrap: { label: 'Shrink Wrap', price: 25 },
-  wardrobeBox: { label: 'Wardrobe Box', price: 25 }
+  smallBox: { label: 'Small Box', price: 2.5 },
+  mediumBox: { label: 'Medium Box', price: 4 },
+  packingTape: { label: 'Packing Tape', price: 4 },
+  largeBox: { label: 'Large Box', price: 6 },
+  movingStraps: { label: 'Moving Straps', price: 9 },
+  bubbleWrap: { label: 'Bubble Wrap', price: 9 },
+  movingBlankets: { label: 'Moving Blankets', price: 12 },
+  shrinkWrap: { label: 'Shrink Wrap', price: 20 },
+  wardrobeBox: { label: 'Wardrobe Box', price: 20 }
 };
 
 function calculateQuote(input = {}) {
   const truckIncluded = input.truckNeeded !== 'labor-only';
   const crew = [2, 3, 4].includes(Number(input.crewSize)) ? Number(input.crewSize) : 2;
 
-  // Hourly rates: Labor-only vs With Our Truck
-  const truckRates = { 2: 129, 3: 169, 4: 209 };
-  const laborOnlyRates = { 2: 99, 3: 139, 4: 179 };
+  // Competitive Launch Rates:
+  // With Truck: 2 movers = $109/hr, 3 movers = $149/hr, 4 movers = $189/hr (2-hr min!)
+  // Labor Only: 2 movers = $79/hr, 3 movers = $109/hr, 4 movers = $139/hr (2-hr min!)
+  const truckRates = { 2: 109, 3: 149, 4: 189 };
+  const laborOnlyRates = { 2: 79, 3: 109, 4: 139 };
 
   const hourlyRate = truckIncluded ? truckRates[crew] : laborOnlyRates[crew];
-  const minHours = truckIncluded ? 3 : 2;
+  const minHours = 2;
   const requestedHours = Number(input.hours) || minHours;
   const billedHours = Math.max(minHours, Math.min(16, requestedHours));
 
   const laborTotal = hourlyRate * billedHours;
 
-  // Mileage & truck fee:
-  // If truck included: $45 dispatch base + $1.75/mile (long-distance 50+ mi adds $95 highway/fuel surcharge)
-  // If labor-only: $0 truck/mileage fee
+  // Transparent mileage: First 10 local miles FREE, then $1.50/mile + $35 truck dispatch fee
   const miles = Math.max(0, Number(input.distanceMiles) || 0);
   let travelFee = 0;
   if (truckIncluded) {
-    const longDistSurcharge = miles >= 50 ? 95 : 0;
-    travelFee = Math.round(45 + longDistSurcharge + miles * 1.75);
+    const billableMiles = Math.max(0, miles - 10);
+    const longDistSurcharge = miles >= 50 ? 75 : 0;
+    travelFee = Math.round(35 + longDistSurcharge + billableMiles * 1.5);
   }
 
-  // Stairs fees
-  const stairFees = { '0': 0, '1': 25, '2': 50, '3': 75, '4': 100 };
+  // Stairs fees ($20 per flight)
+  const stairFees = { '0': 0, '1': 20, '2': 40, '3': 60, '4': 80 };
   const pickupStairsFee = stairFees[String(input.stairsPickup || '0')] || 0;
   const dropoffStairsFee = stairFees[String(input.stairsDropoff || '0')] || 0;
   const stairsTotal = pickupStairsFee + dropoffStairsFee;
@@ -185,16 +241,15 @@ function calculateQuote(input = {}) {
   for (const [key, spec] of Object.entries(SUPPLY_PRICES)) {
     const qty = Math.max(0, Math.min(200, Math.floor(Number(suppliesInput[key]) || 0)));
     if (qty > 0) {
-      const lineTotal = qty * spec.price;
+      const lineTotal = Math.round(qty * spec.price * 100) / 100;
       suppliesTotal += lineTotal;
       suppliesBreakdown.push({ key, label: spec.label, qty, unitPrice: spec.price, lineTotal });
     }
   }
 
-  const exactEstimate = laborTotal + travelFee + stairsTotal + specialtyTotal + suppliesTotal;
-  // Realistic estimate range (exact base up to +15% buffer for traffic/extra load time)
+  const exactEstimate = Math.round(laborTotal + travelFee + stairsTotal + specialtyTotal + suppliesTotal);
   const lowEstimate = exactEstimate;
-  const highEstimate = Math.round(exactEstimate * 1.15);
+  const highEstimate = Math.round(exactEstimate * 1.12);
 
   return {
     truckIncluded,
@@ -205,8 +260,6 @@ function calculateQuote(input = {}) {
     miles,
     laborTotal,
     travelFee,
-    pickupStairsFee,
-    dropoffStairsFee,
     stairsTotal,
     specialtyTotal,
     specialtyBreakdown,
@@ -222,19 +275,18 @@ app.post('/api/quote', (req, res) => {
   res.json(calculateQuote(req.body || {}));
 });
 
-// Save confirmed move booking
 app.post('/api/bookings', (req, res) => {
   try {
     const data = req.body || {};
     if (!data.fullName || !data.phone || !data.moveDate || !data.originAddress || !data.destinationAddress) {
-      return res.status(400).json({ error: 'Please fill out your name, phone number, preferred date, and both addresses.' });
+      return res.status(400).json({ error: 'Please complete your name, phone number, move date, and both addresses.' });
     }
 
     const quote = calculateQuote(data);
     const bookings = readBookings();
 
     const newBooking = {
-      id: 'MV-' + Date.now().toString().slice(-6),
+      id: 'QD-' + Date.now().toString().slice(-6),
       createdAt: new Date().toISOString(),
       fullName: data.fullName.trim(),
       email: (data.email || '').trim(),
@@ -243,7 +295,7 @@ app.post('/api/bookings', (req, res) => {
       timeWindow: data.timeWindow || 'Morning (8:00 AM - 10:00 AM)',
       originAddress: data.originAddress.trim(),
       destinationAddress: data.destinationAddress.trim(),
-      truckNeeded: quote.truckIncluded ? 'Yes, include truck' : 'Labor only (no truck)',
+      truckNeeded: quote.truckIncluded ? 'Truck + Crew' : 'Labor Only',
       crewSize: quote.crew,
       hours: quote.billedHours,
       distanceMiles: quote.miles,
@@ -266,13 +318,10 @@ app.post('/api/bookings', (req, res) => {
   }
 });
 
-// Admin dispatch endpoints
 function checkAdmin(req, res, next) {
   const pw = req.headers['x-admin-password'];
   const expected = process.env.ADMIN_PASSWORD || 'changeme123';
-  if (pw !== expected) {
-    return res.status(401).json({ error: 'Invalid admin password' });
-  }
+  if (pw !== expected) return res.status(401).json({ error: 'Invalid admin password' });
   next();
 }
 
@@ -292,5 +341,5 @@ app.patch('/api/admin/bookings/:id', checkAdmin, (req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`Moving company server running on port ${PORT}`);
+  console.log(`QUDRA Moving Platform running on port ${PORT}`);
 });

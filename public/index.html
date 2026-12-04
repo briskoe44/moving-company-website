@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apex Moving & Logistics | Stress-Free Local & Long-Distance Moving</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://js.stripe.com/v3/"></script>
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <span>Licensed &amp; Insured Full-Service Movers • Transparent Hourly &amp; Flat Rates</span>
+      <a href="tel:8005550199" id="topPhoneLink">Call Dispatch: (800) 555-0199</a>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <div class="brand-mark">A</div>
+        <div>
+          <span class="brand-name" id="brandName">APEX MOVING</span>
+          <span class="brand-sub">LOGISTICS &amp; CARE</span>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#quote-booking" class="btn btn-primary btn-sm">Get Instant Quote</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="badge">★★★★★ 4.9/5 Rated by 500+ Homeowners</div>
+        <h1>Heavy Lifting Handled With Care &amp; Speed.</h1>
+        <p>From apartment relocations and full-home moves to white-glove packing and commercial transitions—get an exact upfront estimate and lock in your crew online in under 2 minutes.</p>
+        <div class="hero-actions">
+          <a href="#quote-booking" class="btn btn-primary btn-lg">Calculate My Move</a>
+          <a href="#services" class="btn btn-outline btn-lg">Explore Services</a>
+        </div>
+        <div class="trust-row">
+          <div><strong>$0</strong><span>Hidden Stair or Fuel Fees</span></div>
+          <div><strong>100%</strong><span>Furniture Pad-Wrapped</span></div>
+          <div><strong>24/7</strong><span>Online Booking &amp; Support</span></div>
+        </div>
+      </div>
+
+      <!-- Quick Lead / Jump Card -->
+      <div class="hero-card">
+        <h3>Quick Rate Preview</h3>
+        <p class="muted">Select your home size to see transparent crew rates:</p>
+        <div class="rate-list">
+          <div class="rate-item">
+            <div>
+              <strong>2 Movers + 20ft Truck</strong>
+              <span>Ideal for Studios &amp; 1-Bedroom</span>
+            </div>
+            <div class="rate-price">$119<span>/hr</span></div>
+          </div>
+          <div class="rate-item featured">
+            <div>
+              <strong>3 Movers + 26ft Truck</strong>
+              <span>Most Popular for 2–3 Bedrooms</span>
+            </div>
+            <div class="rate-price">$159<span>/hr</span></div>
+          </div>
+          <div class="rate-item">
+            <div>
+              <strong>4 Movers + 26ft Truck</strong>
+              <span>Large 4+ Bedroom Homes &amp; Offices</span>
+            </div>
+            <div class="rate-price">$199<span>/hr</span></div>
+          </div>
+        </div>
+        <a href="#quote-booking" class="btn btn-primary btn-block">Customize &amp; Book Now →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">WHAT WE DO</span>
+        <h2>Complete Moving &amp; Packing Solutions</h2>
+        <p>Every truck arrives equipped with heavy-duty moving blankets, shrink wrap, dollies, ratchet straps, and floor runners.</p>
+      </div>
+      <div class="cards-grid">
+        <div class="card">
+          <div class="icon-box">🏠</div>
+          <h3>Local Residential Moving</h3>
+          <p>Careful loading, transport, and room-by-room placement for apartments, condos, townhouses, and single-family homes.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box">🛣️</div>
+          <h3>Long-Distance Relocation</h3>
+          <p>Dedicated express trucks with direct delivery windows—your belongings never get mixed with other households.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box">📦</div>
+          <h3>Full &amp; Partial Packing</h3>
+          <p>Our trained packers wrap fragile glassware, wardrobe boxes, and artwork using commercial-grade materials.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box">💪</div>
+          <h3>Loading &amp; Unloading Labor</h3>
+          <p>Already rented a U-Haul, Penske, or PODS container? Hire our muscle-only crew to load or unload safely.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box">🏢</div>
+          <h3>Commercial &amp; Office Moves</h3>
+          <p>After-hours and weekend business relocations designed to minimize downtime for workstations and equipment.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box">🛋️</div>
+          <h3>Furniture Assembly</h3>
+          <p>Full disassembly and reassembly of bed frames, dining tables, modular sectionals, and shelving units.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Quote & Embedded Stripe Checkout Section -->
+  <section id="quote-booking" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">INSTANT ESTIMATE &amp; RESERVATION</span>
+        <h2>Build Your Move &amp; Reserve Your Crew</h2>
+        <p>Adjust your move details on the left to see real-time pricing. Reserve your date with a 25% deposit (credited toward your final bill).</p>
+      </div>
+
+      <div class="booking-layout">
+        <!-- Left Form -->
+        <form id="bookingForm" class="booking-form">
+          <div class="form-step">
+            <h4>1. Move Details</h4>
+            <div class="grid-2">
+              <div class="field">
+                <label>Move Type</label>
+                <select id="moveType" name="moveType">
+                  <option value="local">Local Move (Under 50 miles)</option>
+                  <option value="long-distance">Long-Distance Move (50+ miles)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Property Size</label>
+                <select id="homeSize" name="homeSize">
+                  <option value="studio">Studio / Small Storage</option>
+                  <option value="1bed">1 Bedroom Apartment</option>
+                  <option value="2bed" selected>2 Bedroom Home / Apt</option>
+                  <option value="3bed">3 Bedroom House</option>
+                  <option value="4bed">4+ Bedroom House</option>
+                  <option value="commercial">Office / Commercial</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid-3">
+              <div class="field">
+                <label>Crew Size</label>
+                <select id="crewSize" name="crewSize">
+                  <option value="2">2 Movers ($119/hr)</option>
+                  <option value="3" selected>3 Movers ($159/hr)</option>
+                  <option value="4">4 Movers ($199/hr)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Estimated Hours</label>
+                <input type="number" id="hours" name="hours" min="2" max="16" value="4" />
+              </div>
+              <div class="field">
+                <label>Distance (Miles)</label>
+                <input type="number" id="distanceMiles" name="distanceMiles" min="1" max="2000" value="15" />
+              </div>
+            </div>
+
+            <label class="group-label">Optional Add-On Services</label>
+            <div class="checkbox-grid">
+              <label class="check-card">
+                <input type="checkbox" name="extras" value="packing" />
+                <span>Full Fragile Packing (+$140)</span>
+              </label>
+              <label class="check-card">
+                <input type="checkbox" name="extras" value="supplies" />
+                <span>Boxes &amp; Tape Kit (+$85)</span>
+              </label>
+              <label class="check-card">
+                <input type="checkbox" name="extras" value="heavy" />
+                <span>Safe / Piano Handling (+$110)</span>
+              </label>
+              <label class="check-card">
+                <input type="checkbox" name="extras" value="assembly" />
+                <span>Bed &amp; Table Assembly (+$75)</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-step">
+            <h4>2. Schedule &amp; Locations</h4>
+            <div class="grid-2">
+              <div class="field">
+                <label>Preferred Move Date *</label>
+                <input type="date" id="moveDate" name="moveDate" required />
+              </div>
+              <div class="field">
+                <label>Arrival Window</label>
+                <select id="timeWindow" name="timeWindow">
+                  <option>Morning (8:00 AM - 10:00 AM)</option>
+                  <option>Midday (11:00 AM - 1:00 PM)</option>
+                  <option>Afternoon (2:00 PM - 4:00 PM)</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label>Pickup Address (Origin) *</label>
+                <input type="text" id="originAddress" name="originAddress" placeholder="123 Oak St, City, State" required />
+              </div>
+              <div class="field">
+                <label>Drop-off Address (Destination) *</label>
+                <input type="text" id="destinationAddress" name="destinationAddress" placeholder="789 Pine Ave, City, State" required />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-step">
+            <h4>3. Your Contact Information</h4>
+            <div class="grid-3">
+              <div class="field">
+                <label>Full Name *</label>
+                <input type="text" id="fullName" name="fullName" placeholder="Jordan Taylor" required />
+              </div>
+              <div class="field">
+                <label>Phone Number *</label>
+                <input type="tel" id="phone" name="phone" placeholder="(555) 234-5678" required />
+              </div>
+              <div class="field">
+                <label>Email Address *</label>
+                <input type="email" id="email" name="email" placeholder="jordan@email.com" required />
+              </div>
+            </div>
+            <div class="field">
+              <label>Special Instructions (Stairs, Elevators, Heavy Items)</label>
+              <textarea id="notes" name="notes" rows="2" placeholder="e.g. 2nd floor walk-up, king bed, upright piano..."></textarea>
+            </div>
+          </div>
+
+          <!-- Embedded Payment Box -->
+          <div class="form-step payment-box">
+            <h4>4. Reserve Date &amp; Payment</h4>
+            <p class="muted small">Pay your 25% refundable deposit securely right here on this page, or submit as a quote request if you prefer to pay by phone.</p>
+
+            <div id="stripeContainer" class="hidden">
+              <div id="payment-element"></div>
+            </div>
+
+            <div id="stripeNotice" class="notice-box">
+              Loading payment processor...
+            </div>
+
+            <div id="formError" class="error-banner hidden"></div>
+
+            <div class="submit-row">
+              <button type="button" id="initPayBtn" class="btn btn-primary btn-lg">Proceed to Deposit Payment (<span id="btnDepositText">$144</span>)</button>
+              <button type="submit" id="confirmPayBtn" class="btn btn-primary btn-lg hidden">Pay Deposit &amp; Confirm Booking</button>
+              <button type="button" id="requestQuoteOnlyBtn" class="btn btn-outline btn-lg">Request Quote Without Paying Now</button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Right Sticky Estimate Summary -->
+        <aside class="summary-card">
+          <h3>Your Move Estimate</h3>
+          <div class="summary-line">
+            <span>Crew &amp; Truck (<span id="sumCrew">3</span> Movers @ $<span id="sumRate">159</span>/hr × <span id="sumHours">4</span>h)</span>
+            <strong id="sumLabor">$636</strong>
+          </div>
+          <div class="summary-line">
+            <span>Truck &amp; Mileage (<span id="sumMiles">15</span> mi)</span>
+            <strong id="sumTravel">$62</strong>
+          </div>
+          <div class="summary-line">
+            <span>Add-On Services</span>
+            <strong id="sumExtras">$0</strong>
+          </div>
+          <hr />
+          <div class="summary-total">
+            <span>Estimated Total</span>
+            <strong id="sumSubtotal">$698</strong>
+          </div>
+          <div class="deposit-pill">
+            <div>
+              <span>Due Today to Lock Date (25%)</span>
+              <small>Deducted from final balance on move day</small>
+            </div>
+            <strong id="sumDeposit">$175</strong>
+          </div>
+          <ul class="included-list">
+            <li>✓ Dedicated Moving Truck &amp; Fuel Included</li>
+            <li>✓ Quilted Moving Blankets &amp; Shrink Wrap</li>
+            <li>✓ Basic Cargo Protection Coverage</li>
+            <li>✓ Free Rescheduling up to 48 Hours Prior</li>
+          </ul>
+        </aside>
+      </div>
+
+      <!-- Confirmation State -->
+      <div id="confirmationCard" class="confirmation-card hidden">
+        <div class="check-circle">✓</div>
+        <h2>Your Move is Locked In!</h2>
+        <p>Reference ID: <strong id="confId">MV-000000</strong> • Status: <strong id="confStatus">Scheduled</strong></p>
+        <p id="confDetails" class="muted"></p>
+        <button type="button" class="btn btn-primary" onclick="location.reload()">Book Another Move</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section id="how-it-works" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">SIMPLE 3-STEP PROCESS</span>
+        <h2>How Moving Day Works</h2>
+      </div>
+      <div class="steps-grid">
+        <div class="step-item">
+          <div class="step-num">01</div>
+          <h3>Lock In Your Estimate</h3>
+          <p>Use our live calculator to pick your crew size, add packing if needed, and reserve your arrival window online.</p>
+        </div>
+        <div class="step-item">
+          <div class="step-num">02</div>
+          <h3>Pad-Wrap &amp; Load</h3>
+          <p>Your crew arrives on time, protects doorways and floors, wraps all furniture in thick blankets, and loads efficiently.</p>
+        </div>
+        <div class="step-item">
+          <div class="step-num">03</div>
+          <h3>Deliver &amp; Settle In</h3>
+          <p>We unload every box into its labeled room, reassemble beds and tables, and do a final walkthrough with you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section id="reviews" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">CUSTOMER STORIES</span>
+        <h2>Trusted by Families &amp; Businesses</h2>
+      </div>
+      <div class="cards-grid">
+        <div class="card">
+          <div class="stars">★★★★★</div>
+          <p>"Booked a 3-person crew online in two minutes. They wrapped my glass dining table and sectional sofa better than any movers I've ever hired."</p>
+          <strong>— Marcus D., 3-Bedroom Move</strong>
+        </div>
+        <div class="card">
+          <div class="stars">★★★★★</div>
+          <p>"Zero surprise charges. The quote matched our final invoice almost to the dollar, and they finished 30 minutes ahead of schedule."</p>
+          <strong>— Elena R., Apartment Relocation</strong>
+        </div>
+        <div class="card">
+          <div class="stars">★★★★★</div>
+          <p>"Moved our 12-person office over a Saturday without a single scratched desk or lost monitor cable. Highly recommend."</p>
+          <strong>— Devon K., Commercial Move</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong id="footerBrand">APEX MOVING &amp; LOGISTICS</strong>
+        <p class="muted">Licensed, Bonded &amp; Insured • USDOT #3948210</p>
+      </div>
+      <div class="footer-links">
+        <a href="#quote-booking">Get a Quote</a>
+        <a href="admin.html">Dispatch Portal</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

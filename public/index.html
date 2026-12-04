@@ -3,182 +3,179 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Apex Moving & Logistics | Instant Moving Estimate & Booking</title>
+  <title>QUDRA Moving &amp; Logistics | Honest Rates Starting at $109/hr</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
-  <!-- Top Bar -->
-  <div class="top-bar">
-    <div class="container top-bar-inner">
-      <span>Licensed &amp; Insured Full-Service Movers • $0 Upfront Deposit • Pay In Person on Move Day</span>
-      <a href="tel:8005550199" id="topPhoneLink">Call Dispatch: (800) 555-0199</a>
-    </div>
-  </div>
-
-  <!-- Header -->
-  <header class="navbar">
-    <div class="container nav-inner">
+  <!-- Floating Glass Header -->
+  <header class="site-header">
+    <div class="container header-inner">
       <a href="#" class="brand">
-        <div class="brand-mark">A</div>
+        <div class="brand-emblem">Q</div>
         <div>
-          <span class="brand-name" id="brandName">APEX MOVING</span>
-          <span class="brand-sub">LOGISTICS &amp; CARE</span>
+          <span class="brand-title" id="brandName">QUDRA</span>
+          <span class="brand-tag" id="brandTagline">MOVING &amp; HOME LOGISTICS</span>
         </div>
       </a>
-      <nav class="nav-links">
-        <a href="#services">Services</a>
-        <a href="#quote-booking">Instant Quote</a>
-        <a href="#how-it-works">How It Works</a>
-        <a href="#reviews">Reviews</a>
-        <a href="#quote-booking" class="btn btn-primary btn-sm">Lock In a Quote</a>
+
+      <nav class="nav-menu">
+        <a href="#calculator">Instant Quote</a>
+        <a href="#rates">Launch Rates</a>
+        <a href="#guarantees">Why QUDRA</a>
       </nav>
+
+      <div class="header-cta">
+        <a href="tel:8005550199" class="phone-link" id="topPhoneLink">(800) 555-0199</a>
+        <a href="#calculator" class="btn btn-emerald btn-sm">Get Quote</a>
+      </div>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="hero">
-    <div class="container hero-grid">
-      <div class="hero-copy">
-        <div class="badge">★★★★★ 4.9/5 Rated • Licensed &amp; Insured Crews</div>
-        <h1>MOVING MADE SIMPLE, FAST &amp; TRANSPARENT.</h1>
-        <p>Get an exact itemized moving estimate in 60 seconds. Choose full-service truck + crew or labor-only help, add stairs, specialty items, or boxes, and lock in your date with <strong>$0 due today</strong>.</p>
-        <div class="hero-actions">
-          <a href="#quote-booking" class="btn btn-primary btn-lg">Build My Instant Quote →</a>
-          <a href="#services" class="btn btn-outline btn-lg">View Services &amp; Rates</a>
-        </div>
-        <div class="trust-row">
-          <div><strong>$0</strong><span>Due Online Today</span></div>
-          <div><strong>100%</strong><span>Pad-Wrapped Furniture</span></div>
-          <div><strong>2–3 HR</strong><span>Low Minimums</span></div>
-        </div>
+  <!-- Centered Editorial Hero + Quick Rate Strip -->
+  <section class="hero-section">
+    <div class="container hero-container">
+      <div class="promo-pill">
+        <span class="dot"></span> NEW LAUNCH PRICING • BEAT ANY WRITTEN MOVING QUOTE • $0 DUE TODAY
+      </div>
+      <h1>Full-Service Moving From <span class="highlight">$109/hr</span> — 2-Hour Minimum.</h1>
+      <p class="hero-lead">
+        Why pay $129–$169/hr with bloated 3-hour minimums? QUDRA gives you clean 26ft trucks, quilted furniture pads, shrink wrap, and vetted crews at transparent launch rates. Pay in person when the job is done.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#calculator" class="btn btn-emerald btn-lg">Build My Instant Quote →</a>
+        <a href="#rates" class="btn btn-ghost btn-lg">Compare Our Rates</a>
       </div>
 
-      <div class="hero-card">
-        <h3>Transparent Hourly Rates</h3>
-        <p class="muted small">Every truck comes stocked with moving blankets, dollies, shrink wrap &amp; straps.</p>
-        <div class="rate-list">
-          <div class="rate-item">
-            <div>
-              <strong>2 Movers + 20ft Truck</strong>
-              <span>Studio – 2 Bedroom • 3-hr minimum</span>
-            </div>
-            <div class="rate-price">$129<span>/hr</span></div>
-          </div>
-          <div class="rate-item featured">
-            <div>
-              <strong>3 Movers + 26ft Truck</strong>
-              <span>2 – 3 Bedroom Home • Most Popular</span>
-            </div>
-            <div class="rate-price">$169<span>/hr</span></div>
-          </div>
-          <div class="rate-item">
-            <div>
-              <strong>4 Movers + 26ft Truck</strong>
-              <span>4+ Bedroom Home or Office</span>
-            </div>
-            <div class="rate-price">$209<span>/hr</span></div>
-          </div>
-          <div class="rate-item">
-            <div>
-              <strong>Labor Only (No Truck)</strong>
-              <span>Load/Unload U-Haul or PODS • 2-hr min</span>
-            </div>
-            <div class="rate-price">$99<span>+/hr</span></div>
-          </div>
+      <!-- Horizontal Rate Comparison Strip -->
+      <div class="rate-strip">
+        <div class="rate-chip">
+          <span class="chip-top">LABOR ONLY (2 CREW)</span>
+          <strong class="chip-price">$79<span>/hr</span></strong>
+          <span class="chip-sub">2-hr min • Load/Unload</span>
         </div>
-        <a href="#quote-booking" class="btn btn-primary btn-block">Calculate Exact Estimate →</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Services Section -->
-  <section id="services" class="section">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">OUR MOVING SERVICES</span>
-        <h2>Everything You Need For a Smooth Move</h2>
-        <p>Whether you need a full crew and 26-foot box truck or just extra muscle to load your rental container, we've got you covered.</p>
-      </div>
-      <div class="cards-grid">
-        <div class="card">
-          <div class="icon-box">🚚</div>
-          <h3>Local &amp; Regional Moving</h3>
-          <p>Full-service residential moves for apartments, condos, and single-family homes with clean, GPS-tracked box trucks.</p>
+        <div class="rate-chip active-chip">
+          <span class="chip-badge">BEST VALUE</span>
+          <span class="chip-top">2 MOVERS + TRUCK</span>
+          <strong class="chip-price">$109<span>/hr</span></strong>
+          <span class="chip-sub">2-hr min • First 10 mi free</span>
         </div>
-        <div class="card">
-          <div class="icon-box">🛣️</div>
-          <h3>Long-Distance Express</h3>
-          <p>Direct door-to-door transport across cities and states—dedicated truck for your household with zero load-sharing.</p>
+        <div class="rate-chip">
+          <span class="chip-top">3 MOVERS + TRUCK</span>
+          <strong class="chip-price">$149<span>/hr</span></strong>
+          <span class="chip-sub">2-hr min • 2–3 BR Homes</span>
         </div>
-        <div class="card">
-          <div class="icon-box">💪</div>
-          <h3>Labor-Only Loading &amp; Unloading</h3>
-          <p>Already booked a U-Haul, Penske, or PODS? Hire 2 to 4 experienced movers for a 2-hour minimum.</p>
-        </div>
-        <div class="card">
-          <div class="icon-box">🎹</div>
-          <h3>Pianos, Safes &amp; Heavy Items</h3>
-          <p>Specialized heavy-duty dollies, stair-climbers, and rigging for upright/grand pianos, gun safes, and pool tables.</p>
-        </div>
-        <div class="card">
-          <div class="icon-box">📦</div>
-          <h3>Moving Supplies Delivered</h3>
-          <p>Order boxes, wardrobe cartons, shrink wrap, bubble wrap, and moving blankets right in your quote—we bring them on move day.</p>
-        </div>
-        <div class="card">
-          <div class="icon-box">🏢</div>
-          <h3>Commercial &amp; Office Moves</h3>
-          <p>Fast, organized workstation, conference room, and retail relocations scheduled around your business hours.</p>
+        <div class="rate-chip">
+          <span class="chip-top">4 MOVERS + TRUCK</span>
+          <strong class="chip-price">$189<span>/hr</span></strong>
+          <span class="chip-sub">2-hr min • 4+ BR / Offices</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Instant Quote & Lock-In Section (2-Column Interactive Calculator) -->
-  <section id="quote-booking" class="section section-alt">
+  <!-- Interactive 3-Step Quote Wizard Section -->
+  <section id="calculator" class="calc-section">
     <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">LIVE ESTIMATE CALCULATOR</span>
-        <h2>Build Your Move &amp; Lock In Your Quote</h2>
-        <p>Every item updates your estimate in real time. No upfront online payment required—pay in person on move day.</p>
+      <!-- Live Sticky Top Price Command Bar -->
+      <div class="live-price-bar">
+        <div class="price-bar-left">
+          <span class="live-label">LIVE ESTIMATE RANGE</span>
+          <div class="live-numbers">
+            <span id="estLow">$253</span> <span class="sep">–</span> <span id="estHigh">$283</span>
+          </div>
+          <span class="live-summary" id="estMeta">2 movers + truck • 2 hrs • ~10 miles</span>
+        </div>
+        <div class="price-bar-right">
+          <div class="mini-breakdown">
+            <span>Crew: <strong id="bdLabor">$218</strong></span>
+            <span>Truck/Mi: <strong id="bdTravel">$35</strong></span>
+            <span>Stairs: <strong id="bdStairs">$0</strong></span>
+            <span>Extras/Boxes: <strong id="bdExtras">$0</strong></span>
+          </div>
+          <button type="button" class="btn btn-gold btn-sm" onclick="goToStep(3)">Lock In Rate →</button>
+        </div>
       </div>
 
-      <form id="bookingForm" class="quote-builder-grid">
-        <!-- LEFT COLUMN: 1 MOVE DETAILS -->
-        <div class="builder-card">
-          <div class="step-header">
-            <span class="step-circle">1</span>
-            <h3>MOVE DETAILS</h3>
+      <!-- 3-Step Navigation Tabs -->
+      <div class="wizard-tabs">
+        <button type="button" class="w-tab active" data-step="1" onclick="goToStep(1)">
+          <span class="w-num">1</span> Route, Truck &amp; Crew
+        </button>
+        <button type="button" class="w-tab" data-step="2" onclick="goToStep(2)">
+          <span class="w-num">2</span> Stairs, Heavy Items &amp; Supplies
+        </button>
+        <button type="button" class="w-tab" data-step="3" onclick="goToStep(3)">
+          <span class="w-num">3</span> Date &amp; Lock In Quote
+        </button>
+      </div>
+
+      <!-- Main Form Shell -->
+      <form id="bookingForm" class="wizard-shell" autocomplete="off">
+
+        <!-- STEP 1: ROUTE, TRUCK & CREW -->
+        <div class="wizard-panel active" id="panel-1">
+          <div class="panel-head">
+            <h2>Where are we moving you?</h2>
+            <p>Start typing your addresses below and click a suggestion—we'll calculate driving distance automatically.</p>
           </div>
 
-          <div class="grid-2">
+          <div class="address-grid">
+            <div class="field autocomplete-wrap">
+              <label for="originAddress">PICKUP STREET ADDRESS *</label>
+              <div class="input-icon-box">
+                <span class="in-icon">📍</span>
+                <input type="text" id="originAddress" name="originAddress" placeholder="Start typing pickup address..." required />
+              </div>
+              <ul class="suggestions-list hidden" id="originSuggestions"></ul>
+            </div>
+
+            <div class="field autocomplete-wrap">
+              <label for="destinationAddress">DROP-OFF STREET ADDRESS *</label>
+              <div class="input-icon-box">
+                <span class="in-icon">🏁</span>
+                <input type="text" id="destinationAddress" name="destinationAddress" placeholder="Start typing drop-off address..." required />
+              </div>
+              <ul class="suggestions-list hidden" id="destSuggestions"></ul>
+            </div>
+          </div>
+
+          <div class="route-status-bar">
+            <span class="route-badge" id="distancePill">🛣️ Estimated Distance: ~10 miles (First 10 mi FREE)</span>
+            <div class="manual-miles-box">
+              <label for="distanceMiles">Miles:</label>
+              <input type="number" id="distanceMiles" name="distanceMiles" min="0" max="3000" value="10" />
+              <span class="hint-text" id="distanceStatus">Auto-updates on address select</span>
+            </div>
+          </div>
+
+          <div class="config-grid-3">
             <div class="field">
-              <label for="truckNeeded">TRUCK NEEDED?</label>
+              <label for="truckNeeded">SERVICE TYPE</label>
               <select id="truckNeeded" name="truckNeeded">
-                <option value="with-truck" selected>Yes, include our truck</option>
-                <option value="labor-only">No, labor only (you provide truck/POD)</option>
+                <option value="with-truck" selected>Full Service (Truck + Movers)</option>
+                <option value="labor-only">Labor Only (Load/Unload Your Truck/POD)</option>
               </select>
             </div>
+
             <div class="field">
               <label for="crewSize">CREW SIZE</label>
               <select id="crewSize" name="crewSize">
-                <option value="2" selected>2 movers (studio - 2BR)</option>
-                <option value="3">3 movers (2BR - 3BR)</option>
-                <option value="4">4 movers (4BR+ / Large Home)</option>
+                <option value="2" selected>2 Movers ($109/hr w/ truck • $79/hr labor)</option>
+                <option value="3">3 Movers ($149/hr w/ truck • $109/hr labor)</option>
+                <option value="4">4 Movers ($189/hr w/ truck • $139/hr labor)</option>
               </select>
             </div>
-          </div>
 
-          <div class="grid-2">
             <div class="field">
-              <label for="hours">ESTIMATED HOURS</label>
+              <label for="hours">ESTIMATED HOURS (2-HR MIN)</label>
               <select id="hours" name="hours">
-                <option value="2" id="opt2hr" disabled>2 hours (labor-only min)</option>
-                <option value="3" selected>3 hours</option>
+                <option value="2" selected>2 hours (Launch Minimum)</option>
+                <option value="3">3 hours</option>
                 <option value="4">4 hours</option>
                 <option value="5">5 hours</option>
                 <option value="6">6 hours</option>
@@ -188,295 +185,275 @@
                 <option value="12">12 hours</option>
               </select>
             </div>
-            <div class="field">
-              <label for="distanceMiles">DISTANCE (MILES) <span class="label-hint" id="distanceStatus">Auto-calculated or edit</span></label>
-              <input type="number" id="distanceMiles" name="distanceMiles" min="0" max="3000" value="15" />
-            </div>
           </div>
 
-          <div class="grid-2">
-            <div class="field">
-              <label for="originAddress">PICKUP ADDRESS *</label>
-              <input type="text" id="originAddress" name="originAddress" placeholder="123 Main St, City, State" required />
-            </div>
-            <div class="field">
-              <label for="destinationAddress">DROP-OFF ADDRESS *</label>
-              <input type="text" id="destinationAddress" name="destinationAddress" placeholder="456 Oak Ave, City, State" required />
-            </div>
-          </div>
-
-          <div class="distance-pill-row">
-            <span class="distance-pill" id="distancePill">📍 ~15 miles</span>
-            <button type="button" id="recalcDistanceBtn" class="link-btn">Calculate driving miles from addresses</button>
-          </div>
-
-          <div class="grid-2">
-            <div class="field">
-              <label for="stairsPickup">STAIRS AT PICKUP</label>
-              <select id="stairsPickup" name="stairsPickup">
-                <option value="0" selected>No stairs / elevator</option>
-                <option value="1">1 flight (+$25)</option>
-                <option value="2">2 flights (+$50)</option>
-                <option value="3">3 flights (+$75)</option>
-                <option value="4">4+ flights (+$100)</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="stairsDropoff">STAIRS AT DROP-OFF</label>
-              <select id="stairsDropoff" name="stairsDropoff">
-                <option value="0" selected>No stairs / elevator</option>
-                <option value="1">1 flight (+$25)</option>
-                <option value="2">2 flights (+$50)</option>
-                <option value="3">3 flights (+$75)</option>
-                <option value="4">4+ flights (+$100)</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- Specialty Items Pills -->
-          <div class="subsection">
-            <label class="section-label">SPECIALTY ITEMS</label>
-            <div class="specialty-pills">
-              <label class="pill-toggle">
-                <input type="checkbox" name="specialtyItems" value="over200" />
-                <span>Item Over 200 lbs (+$150)</span>
-              </label>
-              <label class="pill-toggle">
-                <input type="checkbox" name="specialtyItems" value="piano_upright" />
-                <span>Piano - Upright (+$350)</span>
-              </label>
-              <label class="pill-toggle">
-                <input type="checkbox" name="specialtyItems" value="safe_small" />
-                <span>Safe - Small (+$350)</span>
-              </label>
-              <label class="pill-toggle">
-                <input type="checkbox" name="specialtyItems" value="pool_table" />
-                <span>Pool Table (+$400)</span>
-              </label>
-              <label class="pill-toggle">
-                <input type="checkbox" name="specialtyItems" value="piano_grand" />
-                <span>Piano - Grand (+$600)</span>
-              </label>
-              <label class="pill-toggle">
-                <input type="checkbox" name="specialtyItems" value="safe_large" />
-                <span>Safe - Large (+$600)</span>
-              </label>
-            </div>
-          </div>
-
-          <!-- Moving Supplies Grid -->
-          <div class="subsection">
-            <label class="section-label">MOVING SUPPLIES <span class="normal-weight">(optional, we bring them on move day)</span></label>
-            <div class="supplies-grid">
-              <div class="supply-box">
-                <span>Small Box <strong>$3</strong></span>
-                <input type="number" min="0" max="200" value="0" data-supply="smallBox" />
-              </div>
-              <div class="supply-box">
-                <span>Medium Box <strong>$5</strong></span>
-                <input type="number" min="0" max="200" value="0" data-supply="mediumBox" />
-              </div>
-              <div class="supply-box">
-                <span>Packing Tape <strong>$5</strong></span>
-                <input type="number" min="0" max="200" value="0" data-supply="packingTape" />
-              </div>
-              <div class="supply-box">
-                <span>Large Box <strong>$7</strong></span>
-                <input type="number" min="0" max="200" value="0" data-supply="largeBox" />
-              </div>
-              <div class="supply-box">
-                <span>Moving Straps <strong>$10</strong></span>
-                <input type="number" min="0" max="200" value="0" data-supply="movingStraps" />
-              </div>
-              <div class="supply-box">
-                <span>Bubble Wrap <strong>$10</strong></span>
-                <input type="number" min="0" max="200" value="0" data-supply="bubbleWrap" />
-              </div>
-              <div class="supply-box">
-                <span>Moving Blankets <strong>$15</strong></span>
-                <input type="number" min="0" max="200" value="0" data-supply="movingBlankets" />
-              </div>
-              <div class="supply-box">
-                <span>Shrink Wrap <strong>$25</strong></span>
-                <input type="number" min="0" max="200" value="0" data-supply="shrinkWrap" />
-              </div>
-              <div class="supply-box">
-                <span>Wardrobe Box <strong>$25</strong></span>
-                <input type="number" min="0" max="200" value="0" data-supply="wardrobeBox" />
-              </div>
-            </div>
+          <div class="panel-footer">
+            <span></span>
+            <button type="button" class="btn btn-emerald btn-lg" onclick="goToStep(2)">Next: Stairs &amp; Extras →</button>
           </div>
         </div>
 
-        <!-- RIGHT COLUMN: DARK ESTIMATE BANNER + 2 LOCK IN YOUR QUOTE -->
-        <div class="right-column">
-          <!-- Dark Estimate Card -->
-          <div class="estimate-banner">
-            <div class="estimate-kicker">YOUR ESTIMATED COST</div>
-            <div class="estimate-range">
-              <span id="estLow">$458</span> <span class="dash">–</span> <span id="estHigh">$527</span>
-            </div>
-            <div class="estimate-meta" id="estMeta">
-              2 movers, 3 hours, with our truck, ~15 miles
-            </div>
-
-            <!-- Itemized Breakdown Drawer -->
-            <div class="breakdown-box">
-              <div class="breakdown-row">
-                <span id="bdLaborLabel">Crew &amp; Labor (2 × $129/hr × 3h)</span>
-                <strong id="bdLabor">$387</strong>
-              </div>
-              <div class="breakdown-row">
-                <span id="bdTravelLabel">Truck &amp; Mileage (15 mi)</span>
-                <strong id="bdTravel">$71</strong>
-              </div>
-              <div class="breakdown-row" id="bdStairsRow">
-                <span>Stairs Fee</span>
-                <strong id="bdStairs">$0</strong>
-              </div>
-              <div class="breakdown-row" id="bdSpecialtyRow">
-                <span>Specialty Items</span>
-                <strong id="bdSpecialty">$0</strong>
-              </div>
-              <div class="breakdown-row" id="bdSuppliesRow">
-                <span>Moving Supplies</span>
-                <strong id="bdSupplies">$0</strong>
-              </div>
-            </div>
-
-            <p class="estimate-footnote">
-              Estimate only. Final price confirmed on call. 3-hr min with truck, 2-hr min labor only. <strong>$0 due today</strong> — pay in person on move day.
-            </p>
+        <!-- STEP 2: STAIRS, SPECIALTY ITEMS & SUPPLIES -->
+        <div class="wizard-panel" id="panel-2">
+          <div class="panel-head">
+            <h2>Stairs, Heavy Items &amp; Packing Supplies</h2>
+            <p>Everything is optional. Add only what applies to your move so there are zero surprises on move day.</p>
           </div>
 
-          <!-- Step 2: Lock In Your Quote Card -->
-          <div class="builder-card lock-card">
-            <div class="step-header">
-              <span class="step-circle">2</span>
-              <h3>LOCK IN YOUR QUOTE</h3>
-            </div>
-
-            <div class="grid-2">
-              <div class="field">
-                <label for="fullName">FULL NAME *</label>
-                <input type="text" id="fullName" name="fullName" placeholder="Your name" required />
+          <div class="two-col-split">
+            <div>
+              <h4 class="sub-heading">STAIR FLIGHTS (IF NO ELEVATOR)</h4>
+              <div class="address-grid">
+                <div class="field">
+                  <label for="stairsPickup">PICKUP STAIRS</label>
+                  <select id="stairsPickup" name="stairsPickup">
+                    <option value="0" selected>Ground floor / Elevator ($0)</option>
+                    <option value="1">1 flight (+$20)</option>
+                    <option value="2">2 flights (+$40)</option>
+                    <option value="3">3 flights (+$60)</option>
+                    <option value="4">4+ flights (+$80)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="stairsDropoff">DROP-OFF STAIRS</label>
+                  <select id="stairsDropoff" name="stairsDropoff">
+                    <option value="0" selected>Ground floor / Elevator ($0)</option>
+                    <option value="1">1 flight (+$20)</option>
+                    <option value="2">2 flights (+$40)</option>
+                    <option value="3">3 flights (+$60)</option>
+                    <option value="4">4+ flights (+$80)</option>
+                  </select>
+                </div>
               </div>
-              <div class="field">
-                <label for="phone">PHONE *</label>
-                <input type="tel" id="phone" name="phone" placeholder="(555) 555-0123" required />
+
+              <h4 class="sub-heading" style="margin-top:20px;">SPECIALTY &amp; HEAVY ITEMS</h4>
+              <div class="pill-grid">
+                <label class="toggle-chip">
+                  <input type="checkbox" name="specialtyItems" value="over200" />
+                  <span>Over 200 lbs (+$125)</span>
+                </label>
+                <label class="toggle-chip">
+                  <input type="checkbox" name="specialtyItems" value="piano_upright" />
+                  <span>Upright Piano (+$295)</span>
+                </label>
+                <label class="toggle-chip">
+                  <input type="checkbox" name="specialtyItems" value="safe_small" />
+                  <span>Small Safe (+$295)</span>
+                </label>
+                <label class="toggle-chip">
+                  <input type="checkbox" name="specialtyItems" value="pool_table" />
+                  <span>Pool Table (+$350)</span>
+                </label>
+                <label class="toggle-chip">
+                  <input type="checkbox" name="specialtyItems" value="piano_grand" />
+                  <span>Grand Piano (+$525)</span>
+                </label>
+                <label class="toggle-chip">
+                  <input type="checkbox" name="specialtyItems" value="safe_large" />
+                  <span>Large Safe (+$525)</span>
+                </label>
               </div>
             </div>
 
-            <div class="field" style="margin-bottom:14px;">
-              <label for="email">EMAIL</label>
-              <input type="email" id="email" name="email" placeholder="you@email.com" />
-            </div>
-
-            <div class="grid-2">
-              <div class="field">
-                <label for="moveDate">PREFERRED DATE *</label>
-                <input type="date" id="moveDate" name="moveDate" required />
+            <div>
+              <h4 class="sub-heading">MOVING SUPPLIES (DELIVERED ON MOVE DAY)</h4>
+              <div class="supplies-list">
+                <div class="sup-row">
+                  <span>Small Box <em>$2.50</em></span>
+                  <input type="number" min="0" max="200" value="0" data-supply="smallBox" />
+                </div>
+                <div class="sup-row">
+                  <span>Medium Box <em>$4</em></span>
+                  <input type="number" min="0" max="200" value="0" data-supply="mediumBox" />
+                </div>
+                <div class="sup-row">
+                  <span>Large Box <em>$6</em></span>
+                  <input type="number" min="0" max="200" value="0" data-supply="largeBox" />
+                </div>
+                <div class="sup-row">
+                  <span>Wardrobe Box <em>$20</em></span>
+                  <input type="number" min="0" max="200" value="0" data-supply="wardrobeBox" />
+                </div>
+                <div class="sup-row">
+                  <span>Packing Tape <em>$4</em></span>
+                  <input type="number" min="0" max="200" value="0" data-supply="packingTape" />
+                </div>
+                <div class="sup-row">
+                  <span>Bubble Wrap <em>$9</em></span>
+                  <input type="number" min="0" max="200" value="0" data-supply="bubbleWrap" />
+                </div>
+                <div class="sup-row">
+                  <span>Shrink Wrap Roll <em>$20</em></span>
+                  <input type="number" min="0" max="200" value="0" data-supply="shrinkWrap" />
+                </div>
+                <div class="sup-row">
+                  <span>Moving Blankets <em>$12</em></span>
+                  <input type="number" min="0" max="200" value="0" data-supply="movingBlankets" />
+                </div>
+                <div class="sup-row">
+                  <span>Moving Straps <em>$9</em></span>
+                  <input type="number" min="0" max="200" value="0" data-supply="movingStraps" />
+                </div>
               </div>
-              <div class="field">
-                <label for="timeWindow">PREFERRED TIME</label>
-                <select id="timeWindow" name="timeWindow">
-                  <option value="Morning (8:00 AM - 10:00 AM)">Morning (8 AM – 10 AM)</option>
-                  <option value="Midday (11:00 AM - 1:00 PM)">Midday (11 AM – 1 PM)</option>
-                  <option value="Afternoon (2:00 PM - 4:00 PM)">Afternoon (2 PM – 4 PM)</option>
-                </select>
-              </div>
             </div>
+          </div>
 
-            <div class="field" style="margin-bottom:16px;">
-              <label for="notes">ANYTHING ELSE WE SHOULD KNOW?</label>
-              <textarea id="notes" name="notes" rows="3" placeholder="Special requests, gate codes, access notes, additional details..."></textarea>
+          <div class="panel-footer">
+            <button type="button" class="btn btn-ghost" onclick="goToStep(1)">← Back to Route</button>
+            <button type="button" class="btn btn-emerald btn-lg" onclick="goToStep(3)">Next: Lock In Date →</button>
+          </div>
+        </div>
+
+        <!-- STEP 3: DATE & LOCK IN QUOTE -->
+        <div class="wizard-panel" id="panel-3">
+          <div class="panel-head">
+            <h2>Lock In Your Launch Rate</h2>
+            <p><strong>$0 due today.</strong> No credit card required—you pay in person when your move is finished.</p>
+          </div>
+
+          <div class="config-grid-3">
+            <div class="field">
+              <label for="fullName">FULL NAME *</label>
+              <input type="text" id="fullName" name="fullName" placeholder="Jordan Taylor" required />
             </div>
+            <div class="field">
+              <label for="phone">MOBILE PHONE *</label>
+              <input type="tel" id="phone" name="phone" placeholder="(555) 234-5678" required />
+            </div>
+            <div class="field">
+              <label for="email">EMAIL ADDRESS</label>
+              <input type="email" id="email" name="email" placeholder="jordan@email.com" />
+            </div>
+          </div>
 
-            <div id="formError" class="error-banner hidden"></div>
+          <div class="address-grid" style="margin-top:14px;">
+            <div class="field">
+              <label for="moveDate">PREFERRED MOVE DATE *</label>
+              <input type="date" id="moveDate" name="moveDate" required />
+            </div>
+            <div class="field">
+              <label for="timeWindow">ARRIVAL WINDOW</label>
+              <select id="timeWindow" name="timeWindow">
+                <option value="Morning (8:00 AM - 10:00 AM)">Morning (8:00 AM – 10:00 AM)</option>
+                <option value="Midday (11:00 AM - 1:00 PM)">Midday (11:00 AM – 1:00 PM)</option>
+                <option value="Afternoon (2:00 PM - 4:00 PM)">Afternoon (2:00 PM – 4:00 PM)</option>
+              </select>
+            </div>
+          </div>
 
-            <button type="submit" id="submitQuoteBtn" class="btn btn-primary btn-block btn-lg">
-              REQUEST THIS QUOTE →
-            </button>
-            <p class="micro-trust">No credit card needed • Pay in person on move day</p>
+          <div class="field" style="margin-top:14px;">
+            <label for="notes">SPECIAL NOTES OR INVENTORY LIST</label>
+            <textarea id="notes" name="notes" rows="3" placeholder="Gate codes, elevator reservation times, bulky furniture items, or questions..."></textarea>
+          </div>
+
+          <div id="formError" class="error-box hidden"></div>
+
+          <div class="panel-footer">
+            <button type="button" class="btn btn-ghost" onclick="goToStep(2)">← Back to Extras</button>
+            <button type="submit" id="submitQuoteBtn" class="btn btn-emerald btn-lg">Lock In My Quote ($0 Today) →</button>
           </div>
         </div>
       </form>
 
-      <!-- Booking Confirmation Card -->
-      <div id="confirmationCard" class="confirmation-card hidden">
-        <div class="check-circle">✓</div>
-        <h2>Your Move Quote is Locked In!</h2>
-        <p>Confirmation ID: <strong id="confId">MV-000000</strong> • Payment: <strong id="confStatus">Pay In Person on Move Day</strong></p>
-        <p id="confSummary" class="muted" style="margin: 12px 0 20px;"></p>
-        <button type="button" class="btn btn-primary" onclick="location.reload()">Calculate Another Move</button>
+      <!-- Confirmation State -->
+      <div id="confirmationCard" class="confirm-box hidden">
+        <div class="confirm-badge">✓ QUOTE LOCKED IN</div>
+        <h2>We've Reserved Your Estimate!</h2>
+        <p class="confirm-ref">Reference ID: <strong id="confId">QD-000000</strong> • Payment: <strong id="confStatus">Pay In Person on Move Day</strong></p>
+        <p id="confSummary" class="confirm-details"></p>
+        <button type="button" class="btn btn-emerald" onclick="location.reload()">Start Another Quote</button>
       </div>
     </div>
   </section>
 
-  <!-- How It Works -->
-  <section id="how-it-works" class="section">
+  <!-- Rate Comparison Table Section -->
+  <section id="rates" class="rates-section">
     <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">HOW IT WORKS</span>
-        <h2>Three Steps to a Stress-Free Move</h2>
+      <div class="sec-title">
+        <span>TRANSPARENT LAUNCH PRICING</span>
+        <h2>How QUDRA Beats Traditional Movers</h2>
+        <p>Most moving companies lock you into $129–$169/hr with a 3-hour minimum before your first box is even lifted.</p>
       </div>
-      <div class="steps-grid">
-        <div class="step-item">
-          <div class="step-num">01</div>
-          <h3>Customize Your Quote</h3>
-          <p>Pick your crew size, stairs, specialty items, and packing supplies above to see an instant, honest price range.</p>
-        </div>
-        <div class="step-item">
-          <div class="step-num">02</div>
-          <h3>Dispatch Confirms Your Slot</h3>
-          <p>Our dispatch coordinator reviews your route and confirms your exact arrival window by phone or text.</p>
-        </div>
-        <div class="step-item">
-          <div class="step-num">03</div>
-          <h3>We Move &amp; You Pay On Site</h3>
-          <p>Our crew pad-wraps, loads, transports, and places every item where you want it—then you pay in person upon completion.</p>
-        </div>
+
+      <div class="compare-table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Package</th>
+              <th>Typical Competitors</th>
+              <th class="qudra-col">QUDRA Launch Rate</th>
+              <th>Minimum</th>
+              <th>Included Equipment</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>2 Movers + 20ft Truck</strong></td>
+              <td>$129 – $159/hr (3-hr min)</td>
+              <td class="qudra-col"><strong>$109/hr</strong></td>
+              <td><strong>2 Hours</strong></td>
+              <td>Blankets, Dollies, Shrink Wrap, Straps</td>
+            </tr>
+            <tr>
+              <td><strong>3 Movers + 26ft Truck</strong></td>
+              <td>$169 – $219/hr (3-hr min)</td>
+              <td class="qudra-col"><strong>$149/hr</strong></td>
+              <td><strong>2 Hours</strong></td>
+              <td>Blankets, Dollies, Shrink Wrap, Straps</td>
+            </tr>
+            <tr>
+              <td><strong>4 Movers + 26ft Truck</strong></td>
+              <td>$209 – $269/hr (3-hr min)</td>
+              <td class="qudra-col"><strong>$189/hr</strong></td>
+              <td><strong>2 Hours</strong></td>
+              <td>Blankets, Dollies, Shrink Wrap, Straps</td>
+            </tr>
+            <tr>
+              <td><strong>Labor Only (2 Movers)</strong></td>
+              <td>$99 – $125/hr</td>
+              <td class="qudra-col"><strong>$79/hr</strong></td>
+              <td><strong>2 Hours</strong></td>
+              <td>Dollies, Tools &amp; Furniture Pads</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
 
-  <!-- Reviews -->
-  <section id="reviews" class="section section-alt">
+  <!-- Guarantees Section -->
+  <section id="guarantees" class="guarantees-section">
     <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">VERIFIED REVIEWS</span>
-        <h2>Why Homeowners &amp; Renters Choose Us</h2>
-      </div>
-      <div class="cards-grid">
-        <div class="card">
-          <div class="stars">★★★★★</div>
-          <p>"The online quote matched what we paid on move day. They wrapped our upright piano and two flights of stairs without a single scuff."</p>
-          <strong>— Marcus D., 2-Bedroom Move</strong>
+      <div class="features-grid">
+        <div class="feature-tile">
+          <div class="f-icon">🛡️</div>
+          <h3>Licensed &amp; Insured Protection</h3>
+          <p>Every piece of furniture is wrapped in thick quilted moving blankets and shrink-wrapped before leaving your door.</p>
         </div>
-        <div class="card">
-          <div class="stars">★★★★★</div>
-          <p>"Hired 2 movers labor-only to load our 20ft U-Haul. They packed it tight like Tetris in 2.5 hours and nothing shifted on a 300-mile drive."</p>
-          <strong>— Elena R., Labor-Only Booking</strong>
+        <div class="feature-tile">
+          <div class="f-icon">⏱️</div>
+          <h3>Honest 2-Hour Minimum</h3>
+          <p>Small apartment or quick cross-town move? Don't pay for 3 hours you don't need. Our 2-hour minimum saves you $150+ right away.</p>
         </div>
-        <div class="card">
-          <div class="stars">★★★★★</div>
-          <p>"Super convenient having them bring wardrobe boxes and shrink wrap right on the truck. Paid by tap-to-pay right when they finished."</p>
-          <strong>— Devon K., 3-Bedroom Home</strong>
+        <div class="feature-tile">
+          <div class="f-icon">🤝</div>
+          <h3>$0 Deposit • Pay In Person</h3>
+          <p>Reserve your crew online in under a minute with zero upfront charges. Pay by card, cash, Zelle, or Venmo when finished.</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- Footer -->
-  <footer class="footer">
-    <div class="container footer-inner">
+  <footer class="site-footer">
+    <div class="container footer-flex">
       <div>
-        <strong id="footerBrand">APEX MOVING &amp; LOGISTICS</strong>
-        <p class="muted">Licensed, Bonded &amp; Insured • Local &amp; Long-Distance Moving</p>
+        <strong id="footerBrand">QUDRA MOVING &amp; HOME LOGISTICS</strong>
+        <p>Transparent Local &amp; Long-Distance Moving • Pay In Person on Move Day</p>
       </div>
-      <div class="footer-links">
-        <a href="#quote-booking">Instant Quote</a>
-        <a href="admin.html">Dispatch Board</a>
+      <div class="footer-nav">
+        <a href="#calculator">Instant Quote</a>
+        <a href="admin.html">Dispatch Login</a>
       </div>
     </div>
   </footer>

@@ -6,9 +6,6 @@ const path = require('path');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-const stripeKey = process.env.STRIPE_SECRET_KEY || '';
-const stripe = stripeKey.startsWith('sk_') ? require('stripe')(stripeKey) : null;
-
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 
@@ -30,11 +27,10 @@ function writeBookings(bookings) {
   fs.writeFileSync(BOOKINGS_FILE, JSON.stringify(bookings, null, 2));
 }
 
-// Public config for frontend (Stripe publishable key & company details)
+// Public config for frontend (company details; payments handled in person via Jim / on-site)
 app.get('/api/config', (req, res) => {
   res.json({
-    stripePublishableKey: process.env.STRIPE_PUBLISHABLE_KEY || '',
-    stripeConfigured: Boolean(stripe && process.env.STRIPE_PUBLISHABLE_KEY),
+    inPersonOnly: true,
     companyName: process.env.COMPANY_NAME || 'Apex Moving & Logistics',
     companyPhone: process.env.COMPANY_PHONE || '(800) 555-0199',
     companyEmail: process.env.COMPANY_EMAIL || 'dispatch@apexmoving.example.com'
@@ -95,40 +91,7 @@ app.post('/api/quote', (req, res) => {
   res.json(quote);
 });
 
-// Create Stripe PaymentIntent for the booking deposit
-app.post('/api/create-payment-intent', async (req, res) => {
-  try {
-    const { bookingData } = req.body;
-    const quote = calculateQuote(bookingData || {});
-
-    if (!stripe) {
-      return res.status(400).json({
-        error: 'Stripe is not configured on the server yet. Add STRIPE_SECRET_KEY and STRIPE_PUBLISHABLE_KEY in Railway environment variables.'
-      });
-    }
-
-    const paymentIntent = await stripe.paymentIntents.create({
-      amount: quote.depositAmount * 100, // cents
-      currency: 'usd',
-      automatic_payment_methods: { enabled: true },
-      metadata: {
-        customerName: bookingData.fullName || '',
-        customerEmail: bookingData.email || '',
-        moveDate: bookingData.moveDate || '',
-        estimatedTotal: String(quote.subtotal)
-      }
-    });
-
-    res.json({
-      clientSecret: paymentIntent.client_secret,
-      quote
-    });
-  } catch (err) {
-    res.status(500).json({ error: err.message });
-  }
-});
-
-// Save confirmed booking (either after Stripe payment or as a reserve-now request)
+// Save confirmed move booking (collected in person on move day)
 app.post('/api/bookings', async (req, res) => {
   try {
     const data = req.body;
@@ -137,14 +100,7 @@ app.post('/api/bookings', async (req, res) => {
     }
 
     const quote = calculateQuote(data);
-    let paymentStatus = 'Unpaid / Quote Requested';
-
-    if (data.paymentIntentId && stripe) {
-      const intent = await stripe.paymentIntents.retrieve(data.paymentIntentId);
-      if (intent && intent.status === 'succeeded') {
-        paymentStatus = 'Deposit Paid ($' + quote.depositAmount + ')';
-      }
-    }
+    const paymentStatus = 'Pay In Person on Move Day';
 
     const bookings = readBookings();
     const newBooking = {
@@ -166,7 +122,7 @@ app.post('/api/bookings', async (req, res) => {
       notes: data.notes || '',
       quote,
       paymentStatus,
-      paymentIntentId: data.paymentIntentId || null,
+      paymentIntentId: null,
       jobStatus: 'Scheduled'
     };
 

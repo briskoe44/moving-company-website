@@ -8,7 +8,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
-  <script src="https://js.stripe.com/v3/"></script>
 </head>
 <body>
 
@@ -138,7 +137,7 @@
       <div class="section-head">
         <span class="eyebrow">INSTANT ESTIMATE &amp; RESERVATION</span>
         <h2>Build Your Move &amp; Reserve Your Crew</h2>
-        <p>Adjust your move details on the left to see real-time pricing. Reserve your date with a 25% deposit (credited toward your final bill).</p>
+        <p>Adjust your move details on the left to see real-time pricing and lock in your move date—payment is collected in person on move day.</p>
       </div>
 
       <div class="booking-layout">
@@ -257,25 +256,17 @@
             </div>
           </div>
 
-          <!-- Embedded Payment Box -->
+          <!-- In-Person Payment Notice & Booking Submit -->
           <div class="form-step payment-box">
-            <h4>4. Reserve Date &amp; Payment</h4>
-            <p class="muted small">Pay your 25% refundable deposit securely right here on this page, or submit as a quote request if you prefer to pay by phone.</p>
-
-            <div id="stripeContainer" class="hidden">
-              <div id="payment-element"></div>
-            </div>
-
-            <div id="stripeNotice" class="notice-box">
-              Loading payment processor...
+            <h4>4. Lock In Your Move Date</h4>
+            <div id="paymentNotice" class="notice-box">
+              No online payment is required today. Your estimated balance is collected <strong>in person on move day</strong> via contactless tap/card or cash.
             </div>
 
             <div id="formError" class="error-banner hidden"></div>
 
             <div class="submit-row">
-              <button type="button" id="initPayBtn" class="btn btn-primary btn-lg">Proceed to Deposit Payment (<span id="btnDepositText">$144</span>)</button>
-              <button type="submit" id="confirmPayBtn" class="btn btn-primary btn-lg hidden">Pay Deposit &amp; Confirm Booking</button>
-              <button type="button" id="requestQuoteOnlyBtn" class="btn btn-outline btn-lg">Request Quote Without Paying Now</button>
+              <button type="submit" id="confirmBookingBtn" class="btn btn-primary btn-lg">Confirm Move Booking (Pay In Person)</button>
             </div>
           </div>
         </form>
@@ -302,10 +293,10 @@
           </div>
           <div class="deposit-pill">
             <div>
-              <span>Due Today to Lock Date (25%)</span>
-              <small>Deducted from final balance on move day</small>
+              <span>Payment Timing</span>
+              <small>Collected in person upon arrival / completion</small>
             </div>
-            <strong id="sumDeposit">$175</strong>
+            <strong>$0 Today</strong>
           </div>
           <ul class="included-list">
             <li>✓ Dedicated Moving Truck &amp; Fuel Included</li>

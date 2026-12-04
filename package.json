@@ -1,7 +1,7 @@
 {
-  "name": "apex-moving-platform",
-  "version": "2.0.0",
-  "description": "Launch-ready moving company website with automatic address distance calculation, truck/labor options, stairs, specialty item toggles, moving supplies, and in-person payment booking.",
+  "name": "qudra-moving-platform",
+  "version": "3.0.0",
+  "description": "QUDRA Moving & Logistics — Original quote engine with live address autocomplete, competitive launch rates, and dispatch dashboard.",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"

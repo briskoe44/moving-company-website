@@ -40,10 +40,10 @@ function writeBookings(bookings) {
 // Public config
 app.get('/api/config', (req, res) => {
   res.json({
-    companyName: process.env.COMPANY_NAME || 'QUDRA',
+    companyName: process.env.COMPANY_NAME || '',
     companyTagline: process.env.COMPANY_TAGLINE || 'MOVING & HOME LOGISTICS',
-    companyPhone: process.env.COMPANY_PHONE || '(800) 555-0199',
-    companyEmail: process.env.COMPANY_EMAIL || 'dispatch@qudra.example.com'
+    companyPhone: process.env.COMPANY_PHONE || '',
+    companyEmail: process.env.COMPANY_EMAIL || ''
   });
 });
 

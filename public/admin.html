@@ -31,194 +31,48 @@
     }
     h1, h2, h3, .kpi-val { font-family: 'Space Grotesk', sans-serif; }
     a { text-decoration: none; color: inherit; }
-
-    /* Top Command Bar */
-    .admin-header {
-      background: var(--emerald-dark);
-      color: #fff;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
-    }
-    .header-inner {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 0 24px;
-      height: 68px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+    .admin-header { background: var(--emerald-dark); color: #fff; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .header-inner { max-width: 1280px; margin: 0 auto; padding: 0 24px; height: 68px; display: flex; justify-content: space-between; align-items: center; }
     .brand { display: flex; align-items: center; gap: 12px; }
     .brand-name { font-weight: 700; font-size: 1.05rem; letter-spacing: 0.04em; display: block; }
     .brand-sub { font-size: 0.7rem; color: #6ee7b7; letter-spacing: 0.08em; display: block; }
     .header-actions { display: flex; gap: 10px; align-items: center; }
-
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      border-radius: 10px; font-weight: 700; font-size: 0.86rem;
-      padding: 9px 16px; cursor: pointer; border: 1px solid transparent;
-      transition: all 0.15s ease;
-    }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 10px; font-weight: 700; font-size: 0.86rem; padding: 9px 16px; cursor: pointer; border: 1px solid transparent; transition: all 0.15s ease; }
     .btn-emerald { background: var(--emerald); color: #fff; }
-    .btn-emerald:hover { background: var(--emerald-dark); }
     .btn-gold { background: var(--gold); color: var(--ink); }
     .btn-light { background: rgba(255,255,255,0.12); color: #fff; border-color: rgba(255,255,255,0.2); }
-    .btn-light:hover { background: rgba(255,255,255,0.2); }
     .btn-danger { background: #fef2f2; color: #b91c1c; border-color: #fecaca; padding: 6px 10px; font-size: 0.78rem; }
-    .btn-danger:hover { background: #fee2e2; }
-
     .container { max-width: 1280px; margin: 0 auto; padding: 28px 24px 60px; }
     .hidden { display: none !important; }
-
-    /* Login Box */
-    .login-card {
-      max-width: 420px;
-      margin: 70px auto;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 34px;
-      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.06);
-      text-align: center;
-    }
-    .login-icon {
-      width: 52px; height: 52px; border-radius: 14px;
-      background: var(--emerald-light); color: var(--emerald-dark);
-      font-size: 1.5rem; display: grid; place-items: center; margin: 0 auto 14px;
-    }
+    .login-card { max-width: 420px; margin: 70px auto; background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 34px; box-shadow: 0 14px 34px rgba(15, 23, 42, 0.06); text-align: center; }
+    .login-icon { width: 52px; height: 52px; border-radius: 14px; background: var(--emerald-light); color: var(--emerald-dark); font-size: 1.5rem; display: grid; place-items: center; margin: 0 auto 14px; }
     .login-card h2 { font-size: 1.5rem; margin-bottom: 6px; }
     .login-card p { color: var(--slate); font-size: 0.9rem; margin-bottom: 20px; }
-    .input-field {
-      width: 100%; padding: 12px 14px; border: 1px solid #cbd5e1;
-      border-radius: 10px; font-size: 0.95rem; margin-bottom: 14px;
-    }
-    .input-field:focus { outline: none; border-color: var(--emerald); box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.12); }
-    .error-msg {
-      background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca;
-      padding: 10px; border-radius: 9px; font-size: 0.86rem; margin-top: 12px;
-    }
-
-    /* KPI Strip */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-    .kpi-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px 22px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
-    }
-    .kpi-label {
-      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em;
-      color: var(--slate); text-transform: uppercase;
-    }
-    .kpi-val {
-      font-size: 1.9rem; font-weight: 700; color: var(--ink); margin: 4px 0 2px;
-    }
+    .input-field { width: 100%; padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 0.95rem; margin-bottom: 14px; }
+    .error-msg { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; padding: 10px; border-radius: 9px; font-size: 0.86rem; margin-top: 12px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+    .kpi-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px; }
+    .kpi-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; color: var(--slate); text-transform: uppercase; }
+    .kpi-val { font-size: 1.9rem; font-weight: 700; color: var(--ink); margin: 4px 0 2px; }
     .kpi-sub { font-size: 0.8rem; color: var(--emerald); font-weight: 600; }
-
-    /* Toolbar */
-    .toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-    .search-input {
-      width: 320px; max-width: 100%;
-      padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 10px;
-      background: #fff; font-size: 0.9rem;
-    }
+    .toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+    .search-input { width: 320px; max-width: 100%; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 10px; background: #fff; font-size: 0.9rem; }
     .filter-pills { display: flex; gap: 8px; flex-wrap: wrap; }
-    .f-pill {
-      background: #fff; border: 1px solid var(--border); border-radius: 99px;
-      padding: 7px 14px; font-size: 0.82rem; font-weight: 700; color: var(--slate);
-      cursor: pointer;
-    }
+    .f-pill { background: #fff; border: 1px solid var(--border); border-radius: 99px; padding: 7px 14px; font-size: 0.82rem; font-weight: 700; color: var(--slate); cursor: pointer; }
     .f-pill.active { background: var(--emerald-dark); color: #fff; border-color: var(--emerald-dark); }
-
-    /* Table Card */
-    .table-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
-    }
+    .table-card { background: #fff; border: 1px solid var(--border); border-radius: 18px; overflow: hidden; }
     .table-scroll { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.88rem; }
-    th {
-      background: #f8faf9;
-      padding: 14px 16px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--slate);
-      border-bottom: 1px solid var(--border);
-    }
-    td {
-      padding: 16px;
-      border-bottom: 1px solid #eef2f0;
-      vertical-align: top;
-    }
-    tr:last-child td { border-bottom: none; }
-    tr:hover td { background: #fafdfc; }
-
-    .ref-tag {
-      display: inline-block;
-      background: var(--emerald-light);
-      color: var(--emerald-dark);
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 8px;
-      font-size: 0.82rem;
-    }
+    th { background: #f8faf9; padding: 14px 16px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--slate); border-bottom: 1px solid var(--border); }
+    td { padding: 16px; border-bottom: 1px solid #eef2f0; vertical-align: top; }
+    .ref-tag { display: inline-block; background: var(--emerald-light); color: var(--emerald-dark); font-weight: 700; padding: 4px 9px; border-radius: 8px; font-size: 0.82rem; }
     .route-line { margin-bottom: 4px; color: var(--ink); }
-    .miles-pill {
-      display: inline-block; margin-top: 4px;
-      background: #f1f5f9; color: var(--slate);
-      padding: 2px 8px; border-radius: 99px; font-size: 0.76rem; font-weight: 700;
-    }
-    .note-box {
-      margin-top: 6px; padding: 6px 9px; background: #fffbeb;
-      border-left: 3px solid var(--gold); border-radius: 4px;
-      font-size: 0.8rem; color: #78350f;
-    }
+    .miles-pill { display: inline-block; margin-top: 4px; background: #f1f5f9; color: var(--slate); padding: 2px 8px; border-radius: 99px; font-size: 0.76rem; font-weight: 700; }
     .price-cell { font-family: 'Space Grotesk', sans-serif; font-size: 1.05rem; font-weight: 700; color: var(--emerald-dark); }
-
-    /* Styled Selects */
-    .status-select {
-      padding: 7px 10px;
-      border-radius: 9px;
-      border: 1px solid #cbd5e1;
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 700;
-      background: #fff;
-      cursor: pointer;
-    }
-    .status-Scheduled { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
-    .status-Confirmed { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
-    .status-Dispatched { background: #fef3c7; color: #b45309; border-color: #fde68a; }
-    .status-Completed { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
-    .status-Cancelled { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
-
-    @media (max-width: 900px) {
-      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 540px) {
-      .kpi-grid { grid-template-columns: 1fr; }
-    }
+    .status-select { padding: 7px 10px; border-radius: 9px; border: 1px solid #cbd5e1; font-family: inherit; font-size: 0.82rem; font-weight: 700; background: #fff; cursor: pointer; }
   </style>
 </head>
 <body>
-
   <header class="admin-header">
     <div class="header-inner">
       <div class="brand">
@@ -233,9 +87,7 @@
       </div>
     </div>
   </header>
-
   <div class="container">
-    <!-- Login Screen -->
     <div id="loginBox" class="login-card">
       <div class="login-icon">🔐</div>
       <h2>Dispatch Command Login</h2>
@@ -246,34 +98,13 @@
       </form>
       <div id="loginErr" class="error-msg hidden"></div>
     </div>
-
-    <!-- Dashboard Screen -->
     <div id="dashboardContent" class="hidden">
-      <!-- KPI Summary Cards -->
       <div class="kpi-grid">
-        <div class="kpi-card">
-          <div class="kpi-label">Total Quote Requests</div>
-          <div class="kpi-val" id="kpiTotal">0</div>
-          <div class="kpi-sub">All incoming leads</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Pipeline Estimate Value</div>
-          <div class="kpi-val" id="kpiPipeline">$0</div>
-          <div class="kpi-sub">Active &amp; scheduled moves</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Upcoming / Scheduled</div>
-          <div class="kpi-val" id="kpiScheduled">0</div>
-          <div class="kpi-sub">Awaiting dispatch or move day</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Completed Moves</div>
-          <div class="kpi-val" id="kpiCompleted">0</div>
-          <div class="kpi-sub" id="kpiCompletedRev">$0 settled</div>
-        </div>
+        <div class="kpi-card"><div class="kpi-label">Total Quote Requests</div><div class="kpi-val" id="kpiTotal">0</div><div class="kpi-sub">All incoming leads</div></div>
+        <div class="kpi-card"><div class="kpi-label">Pipeline Estimate Value</div><div class="kpi-val" id="kpiPipeline">$0</div><div class="kpi-sub">Active &amp; scheduled moves</div></div>
+        <div class="kpi-card"><div class="kpi-label">Upcoming / Scheduled</div><div class="kpi-val" id="kpiScheduled">0</div><div class="kpi-sub">Awaiting dispatch or move day</div></div>
+        <div class="kpi-card"><div class="kpi-label">Completed Moves</div><div class="kpi-val" id="kpiCompleted">0</div><div class="kpi-sub" id="kpiCompletedRev">$0 settled</div></div>
       </div>
-
-      <!-- Search & Filter Toolbar -->
       <div class="toolbar">
         <input type="text" id="searchInput" class="search-input" placeholder="Search by Ref ID, customer name, phone, or city..." oninput="renderTable()" />
         <div class="filter-pills">
@@ -284,21 +115,12 @@
           <button class="f-pill" onclick="setFilter('Completed', this)">Completed</button>
         </div>
       </div>
-
-      <!-- Quotes & Jobs Table -->
       <div class="table-card">
         <div class="table-scroll">
           <table>
             <thead>
               <tr>
-                <th>Ref ID</th>
-                <th>Move Date &amp; Window</th>
-                <th>Customer</th>
-                <th>Pickup &amp; Drop-Off Route</th>
-                <th>Crew, Stairs &amp; Extras</th>
-                <th>Estimate</th>
-                <th>Payment &amp; Status</th>
-                <th>Action</th>
+                <th>Ref ID</th><th>Move Date &amp; Window</th><th>Customer</th><th>Pickup &amp; Drop-Off Route</th><th>Crew, Stairs &amp; Extras</th><th>Estimate</th><th>Payment &amp; Status</th><th>Action</th>
               </tr>
             </thead>
             <tbody id="bookingsTbody"></tbody>
@@ -307,50 +129,33 @@
       </div>
     </div>
   </div>
-
   <script>
     let adminPassword = sessionStorage.getItem('qudra_admin_pw') || '';
     let allBookings = [];
     let activeFilter = 'ALL';
-
-    if (adminPassword) {
-      loadBookings(true);
-    }
-
+    if (adminPassword) loadBookings(true);
     document.getElementById('loginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       adminPassword = document.getElementById('adminPassInput').value;
       await loadBookings(false);
     });
-
     async function loadBookings(silent) {
       const err = document.getElementById('loginErr');
       err.classList.add('hidden');
-
-      const res = await fetch('/api/admin/bookings', {
-        headers: { 'x-admin-password': adminPassword }
-      });
-
+      const res = await fetch('/api/admin/bookings', { headers: { 'x-admin-password': adminPassword } });
       if (!res.ok) {
         sessionStorage.removeItem('qudra_admin_pw');
-        if (!silent) {
-          err.textContent = 'Incorrect admin password. Check ADMIN_PASSWORD in Railway.';
-          err.classList.remove('hidden');
-        }
+        if (!silent) { err.textContent = 'Incorrect admin password. Check ADMIN_PASSWORD in Railway.'; err.classList.remove('hidden'); }
         return;
       }
-
       sessionStorage.setItem('qudra_admin_pw', adminPassword);
       allBookings = await res.json();
-
       document.getElementById('loginBox').classList.add('hidden');
       document.getElementById('dashboardContent').classList.remove('hidden');
       document.getElementById('refreshBtn').classList.remove('hidden');
-
       updateKPIs();
       renderTable();
     }
-
     function updateKPIs() {
       const total = allBookings.length;
       const active = allBookings.filter(b => b.jobStatus !== 'Cancelled');
@@ -358,21 +163,18 @@
       const scheduled = allBookings.filter(b => ['Scheduled', 'Confirmed by Call', 'Dispatched'].includes(b.jobStatus)).length;
       const completed = allBookings.filter(b => b.jobStatus === 'Completed');
       const completedRev = completed.reduce((sum, b) => sum + (b.quote?.lowEstimate || 0), 0);
-
       document.getElementById('kpiTotal').textContent = total;
       document.getElementById('kpiPipeline').textContent = '$' + pipeline.toLocaleString();
       document.getElementById('kpiScheduled').textContent = scheduled;
       document.getElementById('kpiCompleted').textContent = completed.length;
       document.getElementById('kpiCompletedRev').textContent = '$' + completedRev.toLocaleString() + ' completed';
     }
-
     function setFilter(status, btn) {
       activeFilter = status;
       document.querySelectorAll('.f-pill').forEach(p => p.classList.remove('active'));
       btn.classList.add('active');
       renderTable();
     }
-
     function renderTable() {
       const q = (document.getElementById('searchInput').value || '').toLowerCase().trim();
       const filtered = allBookings.filter(b => {
@@ -380,85 +182,39 @@
         const hay = `${b.id} ${b.fullName} ${b.phone} ${b.email} ${b.originAddress} ${b.destinationAddress}`.toLowerCase();
         return matchesStatus && (!q || hay.includes(q));
       });
-
       const tbody = document.getElementById('bookingsTbody');
       if (!filtered.length) {
         tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:34px; color:#64748b;">No matching quote requests found.</td></tr>';
         return;
       }
-
-      tbody.innerHTML = filtered.map(b => {
-        const specText = (b.specialtyItems || []).map(s => s.label).join(', ');
-        const supText = (b.supplies || []).map(s => `${s.qty}x ${s.label}`).join(', ');
-        const extras = [
-          b.stairsPickup !== '0' ? `Pickup: ${b.stairsPickup} fl` : '',
-          b.stairsDropoff !== '0' ? `Drop-off: ${b.stairsDropoff} fl` : '',
-          specText,
-          supText
-        ].filter(Boolean).join(' • ') || 'Standard move (no extras)';
-
-        const statusClass = 'status-' + (b.jobStatus || 'Scheduled').split(' ')[0];
-
-        return `
+      tbody.innerHTML = filtered.map(b => `
         <tr>
           <td><span class="ref-tag">${b.id}</span></td>
-          <td>
-            <strong>${b.moveDate}</strong><br>
-            <span style="color:#475569; font-size:0.82rem;">${b.timeWindow}</span>
-          </td>
-          <td>
-            <strong>${b.fullName}</strong><br>
-            <a href="tel:${b.phone}" style="color:#047857; font-weight:600; font-size:0.84rem;">${b.phone}</a>
-            ${b.email ? `<br><span style="color:#64748b; font-size:0.8rem;">${b.email}</span>` : ''}
-          </td>
-          <td style="max-width:260px;">
-            <div class="route-line"><strong>From:</strong> ${b.originAddress}</div>
-            <div class="route-line"><strong>To:</strong> ${b.destinationAddress}</div>
-            <span class="miles-pill">~${b.distanceMiles} miles</span>
-          </td>
-          <td style="max-width:220px;">
-            <strong>${b.crewSize} Movers (${b.hours}h)</strong> • ${b.truckNeeded}<br>
-            <span style="color:#475569; font-size:0.82rem;">${extras}</span>
-            ${b.notes ? `<div class="note-box">📝 ${b.notes}</div>` : ''}
-          </td>
+          <td><strong>${b.moveDate}</strong><br><span style="color:#475569; font-size:0.82rem;">${b.timeWindow}</span></td>
+          <td><strong>${b.fullName}</strong><br><a href="tel:${b.phone}" style="color:#047857; font-weight:600; font-size:0.84rem;">${b.phone}</a></td>
+          <td><div class="route-line"><strong>From:</strong> ${b.originAddress}</div><div class="route-line"><strong>To:</strong> ${b.destinationAddress}</div><span class="miles-pill">~${b.distanceMiles} miles</span></td>
+          <td><strong>${b.crewSize} Movers (${b.hours}h)</strong> • ${b.truckNeeded}</td>
           <td class="price-cell">$${b.quote.lowEstimate.toLocaleString()} – $${b.quote.highEstimate.toLocaleString()}</td>
           <td>
-            <div style="display:flex; flex-direction:column; gap:6px;">
-              <select class="status-select ${statusClass}" onchange="updateField('${b.id}', { jobStatus: this.value })">
-                <option ${b.jobStatus === 'Scheduled' ? 'selected' : ''}>Scheduled</option>
-                <option ${b.jobStatus === 'Confirmed by Call' ? 'selected' : ''}>Confirmed by Call</option>
-                <option ${b.jobStatus === 'Dispatched' ? 'selected' : ''}>Dispatched</option>
-                <option ${b.jobStatus === 'Completed' ? 'selected' : ''}>Completed</option>
-                <option ${b.jobStatus === 'Cancelled' ? 'selected' : ''}>Cancelled</option>
-              </select>
-              <select class="status-select" onchange="updateField('${b.id}', { paymentStatus: this.value })">
-                <option ${b.paymentStatus === 'Pay In Person on Move Day' ? 'selected' : ''}>Pay In Person on Move Day</option>
-                <option ${b.paymentStatus === 'Paid In Person' ? 'selected' : ''}>Paid In Person</option>
-              </select>
-            </div>
+            <select class="status-select" onchange="updateField('${b.id}', { jobStatus: this.value })">
+              <option ${b.jobStatus === 'Scheduled' ? 'selected' : ''}>Scheduled</option>
+              <option ${b.jobStatus === 'Confirmed by Call' ? 'selected' : ''}>Confirmed by Call</option>
+              <option ${b.jobStatus === 'Dispatched' ? 'selected' : ''}>Dispatched</option>
+              <option ${b.jobStatus === 'Completed' ? 'selected' : ''}>Completed</option>
+              <option ${b.jobStatus === 'Cancelled' ? 'selected' : ''}>Cancelled</option>
+            </select>
           </td>
-          <td>
-            <button class="btn btn-danger" onclick="deleteBooking('${b.id}')">Delete</button>
-          </td>
+          <td><button class="btn btn-danger" onclick="deleteBooking('${b.id}')">Delete</button></td>
         </tr>
-      `}).join('');
+      `).join('');
     }
-
     async function updateField(id, body) {
-      await fetch('/api/admin/bookings/' + id, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json', 'x-admin-password': adminPassword },
-        body: JSON.stringify(body)
-      });
+      await fetch('/api/admin/bookings/' + id, { method: 'PATCH', headers: { 'Content-Type': 'application/json', 'x-admin-password': adminPassword }, body: JSON.stringify(body) });
       await loadBookings(true);
     }
-
     async function deleteBooking(id) {
       if (!confirm('Delete quote ' + id + '?')) return;
-      await fetch('/api/admin/bookings/' + id, {
-        method: 'DELETE',
-        headers: { 'x-admin-password': adminPassword }
-      });
+      await fetch('/api/admin/bookings/' + id, { method: 'DELETE', headers: { 'x-admin-password': adminPassword } });
       await loadBookings(true);
     }
   </script>

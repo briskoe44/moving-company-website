@@ -40,10 +40,10 @@ function writeBookings(bookings) {
 // Public config
 app.get('/api/config', (req, res) => {
   res.json({
-    companyName: process.env.COMPANY_NAME || '',
+    companyName: process.env.COMPANY_NAME || 'QUDRA',
     companyTagline: process.env.COMPANY_TAGLINE || 'MOVING & HOME LOGISTICS',
-    companyPhone: process.env.COMPANY_PHONE || '',
-    companyEmail: process.env.COMPANY_EMAIL || ''
+    companyPhone: process.env.COMPANY_PHONE || '(800) 555-0199',
+    companyEmail: process.env.COMPANY_EMAIL || 'dispatch@qudra.example.com'
   });
 });
 
@@ -71,7 +71,7 @@ app.get('/api/autocomplete', async (req, res) => {
 
     const photonUrl = `https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=6&lang=en`;
     const response = await fetch(photonUrl, {
-      headers: { 'User-Agent': 'QudraMovingApp/3.0' }
+      headers: { 'User-Agent': 'QudraMovingApp/3.1' }
     });
     if (!response.ok) return res.json({ suggestions: [] });
 
@@ -113,7 +113,7 @@ app.get('/api/autocomplete', async (req, res) => {
 async function geocodeAddress(query) {
   const url = 'https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&q=' + encodeURIComponent(query);
   const response = await fetch(url, {
-    headers: { 'User-Agent': 'QudraMovingApp/3.0' }
+    headers: { 'User-Agent': 'QudraMovingApp/3.1' }
   });
   if (!response.ok) return null;
   const results = await response.json();

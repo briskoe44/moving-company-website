@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>QUDRA Dispatch Command Center</title>
+  <link rel="icon" type="image/jpeg" href="/logo.jpg" />
+  <link rel="shortcut icon" type="image/jpeg" href="/logo.jpg" />
+  <link rel="apple-touch-icon" href="/logo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
@@ -44,12 +47,10 @@
       align-items: center;
     }
     .brand { display: flex; align-items: center; gap: 12px; }
-    .brand-badge {
-      width: 38px; height: 38px; border-radius: 10px;
-      background: var(--gold); color: var(--ink);
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 700; font-size: 1.3rem;
-      display: grid; place-items: center;
+    .brand-logo-img {
+      width: 40px; height: 40px; border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid rgba(255,255,255,0.2);
     }
     .brand-name { font-weight: 700; font-size: 1.05rem; letter-spacing: 0.04em; display: block; }
     .brand-sub { font-size: 0.7rem; color: #6ee7b7; letter-spacing: 0.08em; display: block; }
@@ -225,7 +226,7 @@
   <header class="admin-header">
     <div class="header-inner">
       <div class="brand">
-        <div class="brand-badge">Q</div>
+        <img src="/logo.jpg" alt="QUDRA Logo" class="brand-logo-img" />
         <div>
           <span class="brand-name">QUDRA DISPATCH</span>
           <span class="brand-sub">OPERATIONS &amp; QUOTE BOARD</span>

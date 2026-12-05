@@ -15,7 +15,6 @@ function goToStep(step) {
   if (target) target.classList.add('active');
 }
 
-// Address Autocomplete Setup
 function setupAutocomplete(inputId, listId, isOrigin) {
   const input = document.getElementById(inputId);
   const list = document.getElementById(listId);

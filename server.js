@@ -7,6 +7,16 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
+
+// Clean /admin URL routing (redirect /admin.html -> /admin)
+app.get('/admin.html', (req, res) => {
+  res.redirect(301, '/admin');
+});
+
+app.get('/admin', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'admin.html'));
+});
+
 app.use(express.static(path.join(__dirname, 'public')));
 
 const DATA_DIR = path.join(__dirname, 'data');
@@ -37,13 +47,12 @@ app.get('/api/config', (req, res) => {
   });
 });
 
-// Live Address Autocomplete (works immediately with zero API keys; uses Google Places if GOOGLE_MAPS_API_KEY is set)
+// Live Address Autocomplete
 app.get('/api/autocomplete', async (req, res) => {
   const q = (req.query.q || '').trim();
   if (q.length < 3) return res.json({ suggestions: [] });
 
   try {
-    // Optional Google Places API support if user adds GOOGLE_MAPS_API_KEY in Railway
     if (process.env.GOOGLE_MAPS_API_KEY) {
       const gUrl = `https://maps.googleapis.com/maps/api/place/autocomplete/json?input=${encodeURIComponent(q)}&types=address&components=country:us&key=${process.env.GOOGLE_MAPS_API_KEY}`;
       const gRes = await fetch(gUrl);
@@ -60,7 +69,6 @@ app.get('/api/autocomplete', async (req, res) => {
       }
     }
 
-    // Free, instant OpenStreetMap Photon geocoder (no API key required)
     const photonUrl = `https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=6&lang=en`;
     const response = await fetch(photonUrl, {
       headers: { 'User-Agent': 'QudraMovingApp/3.0' }
@@ -102,7 +110,6 @@ app.get('/api/autocomplete', async (req, res) => {
   }
 });
 
-// Geocode helper for distance calculation
 async function geocodeAddress(query) {
   const url = 'https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&q=' + encodeURIComponent(query);
   const response = await fetch(url, {
@@ -169,7 +176,6 @@ app.post('/api/distance', async (req, res) => {
   }
 });
 
-// Market-beating QUDRA pricing (beats $129/hr 3-hr minimum competitors)
 const SPECIALTY_PRICES = {
   over200: { label: 'Item Over 200 lbs', price: 125 },
   piano_upright: { label: 'Piano - Upright', price: 295 },
@@ -195,9 +201,6 @@ function calculateQuote(input = {}) {
   const truckIncluded = input.truckNeeded !== 'labor-only';
   const crew = [2, 3, 4].includes(Number(input.crewSize)) ? Number(input.crewSize) : 2;
 
-  // Competitive Launch Rates:
-  // With Truck: 2 movers = $109/hr, 3 movers = $149/hr, 4 movers = $189/hr (2-hr min!)
-  // Labor Only: 2 movers = $79/hr, 3 movers = $109/hr, 4 movers = $139/hr (2-hr min!)
   const truckRates = { 2: 109, 3: 149, 4: 189 };
   const laborOnlyRates = { 2: 79, 3: 109, 4: 139 };
 
@@ -208,7 +211,6 @@ function calculateQuote(input = {}) {
 
   const laborTotal = hourlyRate * billedHours;
 
-  // Transparent mileage: First 10 local miles FREE, then $1.50/mile + $35 truck dispatch fee
   const miles = Math.max(0, Number(input.distanceMiles) || 0);
   let travelFee = 0;
   if (truckIncluded) {
@@ -217,13 +219,11 @@ function calculateQuote(input = {}) {
     travelFee = Math.round(35 + longDistSurcharge + billableMiles * 1.5);
   }
 
-  // Stairs fees ($20 per flight)
   const stairFees = { '0': 0, '1': 20, '2': 40, '3': 60, '4': 80 };
   const pickupStairsFee = stairFees[String(input.stairsPickup || '0')] || 0;
   const dropoffStairsFee = stairFees[String(input.stairsDropoff || '0')] || 0;
   const stairsTotal = pickupStairsFee + dropoffStairsFee;
 
-  // Specialty items
   const selectedSpecialty = Array.isArray(input.specialtyItems) ? input.specialtyItems : [];
   let specialtyTotal = 0;
   const specialtyBreakdown = [];
@@ -234,7 +234,6 @@ function calculateQuote(input = {}) {
     }
   }
 
-  // Moving supplies
   const suppliesInput = input.supplies && typeof input.supplies === 'object' ? input.supplies : {};
   let suppliesTotal = 0;
   const suppliesBreakdown = [];
@@ -338,6 +337,14 @@ app.patch('/api/admin/bookings/:id', checkAdmin, (req, res) => {
   if (req.body.paymentStatus) bookings[idx].paymentStatus = req.body.paymentStatus;
   writeBookings(bookings);
   res.json({ success: true, booking: bookings[idx] });
+});
+
+app.delete('/api/admin/bookings/:id', checkAdmin, (req, res) => {
+  const bookings = readBookings();
+  const filtered = bookings.filter(b => b.id !== req.params.id);
+  if (filtered.length === bookings.length) return res.status(404).json({ error: 'Booking not found' });
+  writeBookings(filtered);
+  res.json({ success: true });
 });
 
 app.listen(PORT, () => {

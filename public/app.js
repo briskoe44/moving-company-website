@@ -1,148 +1,167 @@
 let currentStep = 1;
 let originCoords = null;
 let destCoords = null;
-let distanceTimer = null;
 
 function goToStep(step) {
-  currentStep = step;
-  document.querySelectorAll('.w-tab').forEach(btn => {
-    btn.classList.toggle('active', Number(btn.dataset.step) === step);
+  currentStep = Math.max(1, Math.min(3, step));
+  document.querySelectorAll('.w-tab').forEach((tab) => {
+    tab.classList.toggle('active', Number(tab.dataset.step) === currentStep);
   });
-  document.querySelectorAll('.wizard-panel').forEach(panel => {
-    panel.classList.remove('active');
-  });
-  const target = document.getElementById('panel-' + step);
-  if (target) target.classList.add('active');
-}
-
-function setupAutocomplete(inputId, listId, isOrigin) {
-  const input = document.getElementById(inputId);
-  const list = document.getElementById(listId);
-  let debounce = null;
-
-  input.addEventListener('input', () => {
-    if (isOrigin) originCoords = null;
-    else destCoords = null;
-
-    clearTimeout(debounce);
-    const q = input.value.trim();
-    if (q.length < 3) {
-      list.classList.add('hidden');
-      list.innerHTML = '';
-      return;
-    }
-
-    debounce = setTimeout(async () => {
-      try {
-        const res = await fetch('/api/autocomplete?q=' + encodeURIComponent(q));
-        const data = await res.json();
-        const items = data.suggestions || [];
-        if (!items.length) {
-          list.classList.add('hidden');
-          return;
-        }
-
-        list.innerHTML = items.map((item, idx) =>
-          `<li data-idx="${idx}"><span class="sug-pin">📍</span> ${escapeHtml(item.label)}</li>`
-        ).join('');
-        list.classList.remove('hidden');
-
-        list.querySelectorAll('li').forEach((li, idx) => {
-          li.addEventListener('mousedown', async (e) => {
-            e.preventDefault();
-            const chosen = items[idx];
-            input.value = chosen.label;
-            if (chosen.lat && chosen.lon) {
-              if (isOrigin) originCoords = { lat: chosen.lat, lon: chosen.lon };
-              else destCoords = { lat: chosen.lat, lon: chosen.lon };
-            }
-            list.classList.add('hidden');
-            await autoCalculateDistance();
-          });
-        });
-      } catch (_) {
-        list.classList.add('hidden');
-      }
-    }, 280);
-  });
-
-  input.addEventListener('blur', () => {
-    setTimeout(() => list.classList.add('hidden'), 180);
-    scheduleDistanceLookup();
+  document.querySelectorAll('.wizard-panel').forEach((panel) => {
+    panel.classList.toggle('active', panel.id === `panel-${currentStep}`);
   });
 }
 
-function escapeHtml(str) {
-  return String(str)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
-}
-
-function getSuppliesPayload() {
+function gatherQuotePayload() {
   const supplies = {};
-  document.querySelectorAll('input[data-supply]').forEach((input) => {
-    const key = input.getAttribute('data-supply');
-    supplies[key] = Math.max(0, parseInt(input.value, 10) || 0);
+  document.querySelectorAll('[data-supply]').forEach((input) => {
+    supplies[input.dataset.supply] = Number(input.value) || 0;
   });
-  return supplies;
-}
 
-function getFormPayload() {
-  const specialtyItems = Array.from(document.querySelectorAll('input[name="specialtyItems"]:checked')).map(el => el.value);
+  const specialtyItems = Array.from(
+    document.querySelectorAll('input[name="specialtyItems"]:checked')
+  ).map((el) => el.value);
+
   return {
-    truckNeeded: document.getElementById('truckNeeded').value,
-    crewSize: document.getElementById('crewSize').value,
-    hours: document.getElementById('hours').value,
-    distanceMiles: document.getElementById('distanceMiles').value,
-    originAddress: document.getElementById('originAddress').value,
-    destinationAddress: document.getElementById('destinationAddress').value,
-    stairsPickup: document.getElementById('stairsPickup').value,
-    stairsDropoff: document.getElementById('stairsDropoff').value,
+    truckNeeded: document.getElementById('truckNeeded')?.value || 'with-truck',
+    crewSize: Number(document.getElementById('crewSize')?.value) || 2,
+    hours: Number(document.getElementById('hours')?.value) || 2,
+    distanceMiles: Number(document.getElementById('distanceMiles')?.value) || 0,
+    stairsPickup: document.getElementById('stairsPickup')?.value || '0',
+    stairsDropoff: document.getElementById('stairsDropoff')?.value || '0',
     specialtyItems,
-    supplies: getSuppliesPayload(),
-    fullName: document.getElementById('fullName').value,
-    phone: document.getElementById('phone').value,
-    email: document.getElementById('email').value,
-    moveDate: document.getElementById('moveDate').value,
-    timeWindow: document.getElementById('timeWindow').value,
-    notes: document.getElementById('notes').value
+    supplies
   };
 }
 
-async function refreshQuote() {
-  const payload = getFormPayload();
-  const res = await fetch('/api/quote', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload)
-  });
-  const q = await res.json();
+function computeClientEstimate(payload) {
+  const truckIncluded = payload.truckNeeded !== 'labor-only';
+  const crew = [2, 3, 4].includes(Number(payload.crewSize)) ? Number(payload.crewSize) : 2;
+  const truckRates = { 2: 109, 3: 149, 4: 189 };
+  const laborRates = { 2: 79, 3: 109, 4: 139 };
+  const hourlyRate = truckIncluded ? truckRates[crew] : laborRates[crew];
+  const billedHours = Math.max(2, Math.min(16, Number(payload.hours) || 2));
+  const laborTotal = hourlyRate * billedHours;
 
-  document.getElementById('estLow').textContent = '$' + q.lowEstimate.toLocaleString();
-  document.getElementById('estHigh').textContent = '$' + q.highEstimate.toLocaleString();
+  const miles = Math.max(0, Number(payload.distanceMiles) || 0);
+  let travelFee = 0;
+  if (truckIncluded) {
+    const billableMiles = Math.max(0, miles - 10);
+    const longDistSurcharge = miles >= 50 ? 75 : 0;
+    travelFee = Math.round(35 + longDistSurcharge + billableMiles * 1.5);
+  }
 
-  const serviceText = q.truckIncluded ? 'movers + truck' : 'movers (labor only)';
-  document.getElementById('estMeta').textContent =
-    `${q.crew} ${serviceText} • ${q.billedHours} hrs @ $${q.hourlyRate}/hr • ~${q.miles} mi`;
+  const stairMap = { '0': 0, '1': 20, '2': 40, '3': 60, '4': 80 };
+  const stairsTotal =
+    (stairMap[String(payload.stairsPickup)] || 0) +
+    (stairMap[String(payload.stairsDropoff)] || 0);
 
-  document.getElementById('distancePill').textContent =
-    `🛣️ Estimated Distance: ~${q.miles} miles (First 10 mi FREE)`;
+  const specMap = {
+    over200: 125,
+    piano_upright: 295,
+    safe_small: 295,
+    pool_table: 350,
+    piano_grand: 525,
+    safe_large: 525
+  };
+  const specialtyTotal = (payload.specialtyItems || []).reduce(
+    (sum, k) => sum + (specMap[k] || 0),
+    0
+  );
 
-  document.getElementById('bdLabor').textContent = '$' + q.laborTotal;
-  document.getElementById('bdTravel').textContent = '$' + q.travelFee;
-  document.getElementById('bdStairs').textContent = '$' + q.stairsTotal;
-  document.getElementById('bdExtras').textContent = '$' + Math.round(q.specialtyTotal + q.suppliesTotal);
+  const supMap = {
+    smallBox: 2.5,
+    mediumBox: 4,
+    packingTape: 4,
+    largeBox: 6,
+    movingStraps: 9,
+    bubbleWrap: 9,
+    movingBlankets: 12,
+    shrinkWrap: 20,
+    wardrobeBox: 20
+  };
+  let suppliesTotal = 0;
+  if (payload.supplies) {
+    for (const [k, qty] of Object.entries(payload.supplies)) {
+      suppliesTotal += Math.max(0, Number(qty) || 0) * (supMap[k] || 0);
+    }
+  }
+  suppliesTotal = Math.round(suppliesTotal * 100) / 100;
+
+  const extrasTotal = Math.round(specialtyTotal + suppliesTotal);
+  const lowEstimate = Math.round(laborTotal + travelFee + stairsTotal + extrasTotal);
+  const highEstimate = Math.round(lowEstimate * 1.12);
+
+  return {
+    truckIncluded,
+    crew,
+    billedHours,
+    miles,
+    laborTotal,
+    travelFee,
+    stairsTotal,
+    extrasTotal,
+    lowEstimate,
+    highEstimate
+  };
 }
 
-async function autoCalculateDistance() {
-  const origin = document.getElementById('originAddress').value.trim();
-  const destination = document.getElementById('destinationAddress').value.trim();
-  if ((origin.length < 5 && !originCoords) || (destination.length < 5 && !destCoords)) return;
+async function refreshQuoteDisplay() {
+  const payload = gatherQuotePayload();
+  let est = computeClientEstimate(payload);
 
+  try {
+    const res = await fetch('/api/quote', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    if (res.ok) {
+      const data = await res.json();
+      est = {
+        truckIncluded: data.truckIncluded,
+        crew: data.crew,
+        billedHours: data.billedHours,
+        miles: data.miles,
+        laborTotal: data.laborTotal,
+        travelFee: data.travelFee,
+        stairsTotal: data.stairsTotal,
+        extrasTotal: Math.round((data.specialtyTotal || 0) + (data.suppliesTotal || 0)),
+        lowEstimate: data.lowEstimate,
+        highEstimate: data.highEstimate
+      };
+    }
+  } catch (_) {}
+
+  const elLow = document.getElementById('estLow');
+  const elHigh = document.getElementById('estHigh');
+  const elMeta = document.getElementById('estMeta');
+  const bdLabor = document.getElementById('bdLabor');
+  const bdTravel = document.getElementById('bdTravel');
+  const bdStairs = document.getElementById('bdStairs');
+  const bdExtras = document.getElementById('bdExtras');
+  const distPill = document.getElementById('distancePill');
+
+  if (elLow) elLow.textContent = '$' + est.lowEstimate.toLocaleString();
+  if (elHigh) elHigh.textContent = '$' + est.highEstimate.toLocaleString();
+  if (elMeta) {
+    const modeLabel = est.truckIncluded ? `${est.crew} movers + truck` : `${est.crew} labor/junk crew`;
+    elMeta.textContent = `${modeLabel} • ${est.billedHours} hrs • ~${est.miles} miles`;
+  }
+  if (bdLabor) bdLabor.textContent = '$' + est.laborTotal.toLocaleString();
+  if (bdTravel) bdTravel.textContent = '$' + est.travelFee.toLocaleString();
+  if (bdStairs) bdStairs.textContent = '$' + est.stairsTotal.toLocaleString();
+  if (bdExtras) bdExtras.textContent = '$' + est.extrasTotal.toLocaleString();
+  if (distPill) {
+    distPill.textContent = `🛣️ Estimated Distance: ~${est.miles} miles (First 10 mi FREE)`;
+  }
+}
+
+async function tryAutoDistance() {
+  const origin = document.getElementById('originAddress')?.value || '';
+  const destination = document.getElementById('destinationAddress')?.value || '';
   const statusEl = document.getElementById('distanceStatus');
-  statusEl.textContent = 'Calculating driving route...';
+  if (!origin.trim() || !destination.trim()) return;
 
   try {
     const res = await fetch('/api/distance', {
@@ -150,104 +169,142 @@ async function autoCalculateDistance() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ origin, destination, originCoords, destCoords })
     });
-    const data = await res.json();
-    if (data.miles) {
-      document.getElementById('distanceMiles').value = data.miles;
-      statusEl.textContent = 'Driving miles calculated';
-      await refreshQuote();
-    } else {
-      statusEl.textContent = 'Adjust miles manually if needed';
+    if (res.ok) {
+      const data = await res.json();
+      if (typeof data.miles === 'number' && data.miles >= 0) {
+        const milesInput = document.getElementById('distanceMiles');
+        if (milesInput) milesInput.value = data.miles;
+        if (statusEl) statusEl.textContent = 'Updated from route';
+        refreshQuoteDisplay();
+      }
     }
-  } catch (_) {
-    statusEl.textContent = 'Adjust miles manually';
+  } catch (_) {}
+}
+
+function setupAutocomplete(inputId, listId, isOrigin) {
+  const input = document.getElementById(inputId);
+  const list = document.getElementById(listId);
+  if (!input || !list) return;
+
+  let timer = null;
+  input.addEventListener('input', () => {
+    clearTimeout(timer);
+    const q = input.value.trim();
+    if (q.length < 3) {
+      list.classList.add('hidden');
+      return;
+    }
+    timer = setTimeout(async () => {
+      try {
+        const res = await fetch(`/api/autocomplete?q=${encodeURIComponent(q)}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        const suggestions = Array.isArray(data.suggestions) ? data.suggestions : [];
+        if (!suggestions.length) {
+          list.classList.add('hidden');
+          return;
+        }
+        list.innerHTML = suggestions
+          .map(
+            (s) =>
+              `<li data-label="${s.label.replace(/"/g, '&quot;')}" data-lat="${s.lat ?? ''}" data-lon="${s.lon ?? ''}">${s.label}</li>`
+          )
+          .join('');
+        list.classList.remove('hidden');
+      } catch (_) {}
+    }, 240);
+  });
+
+  list.addEventListener('click', (e) => {
+    const li = e.target.closest('li');
+    if (!li) return;
+    input.value = li.dataset.label || '';
+    const coords =
+      li.dataset.lat && li.dataset.lon
+        ? { lat: parseFloat(li.dataset.lat), lon: parseFloat(li.dataset.lon) }
+        : null;
+    if (isOrigin) originCoords = coords;
+    else destCoords = coords;
+    list.classList.add('hidden');
+    tryAutoDistance();
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!input.contains(e.target) && !list.contains(e.target)) {
+      list.classList.add('hidden');
+    }
+  });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const dateInput = document.getElementById('moveDate');
+  if (dateInput && !dateInput.value) {
+    dateInput.value = new Date().toISOString().split('T')[0];
   }
-}
-
-function scheduleDistanceLookup() {
-  clearTimeout(distanceTimer);
-  distanceTimer = setTimeout(autoCalculateDistance, 700);
-}
-
-async function initApp() {
-  const tomorrow = new Date(Date.now() + 86400000).toISOString().split('T')[0];
-  document.getElementById('moveDate').min = tomorrow;
-  document.getElementById('moveDate').value = tomorrow;
 
   setupAutocomplete('originAddress', 'originSuggestions', true);
   setupAutocomplete('destinationAddress', 'destSuggestions', false);
 
-  try {
-    const cfgRes = await fetch('/api/config');
-    const cfg = await cfgRes.json();
-    if (cfg.companyName) {
-      document.getElementById('brandName').textContent = cfg.companyName.toUpperCase();
-      document.getElementById('footerBrand').textContent = cfg.companyName.toUpperCase() + ' MOVING & HOME LOGISTICS';
+  document.querySelectorAll('#bookingForm input, #bookingForm select, #bookingForm textarea').forEach((el) => {
+    el.addEventListener('change', refreshQuoteDisplay);
+    if (el.id === 'distanceMiles' || el.hasAttribute('data-supply')) {
+      el.addEventListener('input', refreshQuoteDisplay);
     }
-    if (cfg.companyPhone) {
-      const phoneEl = document.getElementById('topPhoneLink');
-      phoneEl.textContent = cfg.companyPhone;
-      phoneEl.href = 'tel:' + cfg.companyPhone.replace(/[^0-9]/g, '');
-    }
-  } catch (_) {}
-
-  ['truckNeeded', 'crewSize', 'hours', 'distanceMiles', 'stairsPickup', 'stairsDropoff'].forEach((id) => {
-    document.getElementById(id).addEventListener('change', refreshQuote);
-    document.getElementById(id).addEventListener('input', refreshQuote);
   });
 
-  document.querySelectorAll('input[name="specialtyItems"]').forEach((cb) => {
-    cb.addEventListener('change', refreshQuote);
-  });
+  const form = document.getElementById('bookingForm');
+  if (form) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errBox = document.getElementById('formError');
+      if (errBox) errBox.classList.add('hidden');
 
-  document.querySelectorAll('input[data-supply]').forEach((input) => {
-    input.addEventListener('change', refreshQuote);
-    input.addEventListener('input', refreshQuote);
-  });
+      const payload = {
+        ...gatherQuotePayload(),
+        fullName: document.getElementById('fullName')?.value || '',
+        phone: document.getElementById('phone')?.value || '',
+        email: document.getElementById('email')?.value || '',
+        moveDate: document.getElementById('moveDate')?.value || '',
+        timeWindow: document.getElementById('timeWindow')?.value || '',
+        originAddress: document.getElementById('originAddress')?.value || '',
+        destinationAddress: document.getElementById('destinationAddress')?.value || '',
+        notes: document.getElementById('notes')?.value || ''
+      };
 
-  await refreshQuote();
-}
+      try {
+        const res = await fetch('/api/bookings', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          if (errBox) {
+            errBox.textContent = data.error || 'Please check all required fields.';
+            errBox.classList.remove('hidden');
+          }
+          return;
+        }
 
-document.getElementById('bookingForm').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const errEl = document.getElementById('formError');
-  errEl.classList.add('hidden');
-
-  const payload = getFormPayload();
-  if (!payload.originAddress || !payload.destinationAddress) {
-    goToStep(1);
-    errEl.textContent = 'Please enter both pickup and drop-off addresses.';
-    errEl.classList.remove('hidden');
-    return;
-  }
-
-  const btn = document.getElementById('submitQuoteBtn');
-  btn.disabled = true;
-  btn.textContent = 'Reserving Your Rate...';
-
-  try {
-    const res = await fetch('/api/bookings', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
+        form.classList.add('hidden');
+        const conf = document.getElementById('confirmationCard');
+        if (conf) {
+          document.getElementById('confId').textContent = data.booking.id;
+          document.getElementById('confStatus').textContent = data.booking.paymentStatus;
+          document.getElementById('confSummary').textContent =
+            `${data.booking.fullName} • ${data.booking.moveDate} (${data.booking.timeWindow}) • ` +
+            `${data.booking.originAddress} → ${data.booking.destinationAddress} • ` +
+            `Estimate: $${data.booking.quote.lowEstimate.toLocaleString()} – $${data.booking.quote.highEstimate.toLocaleString()}`;
+          conf.classList.remove('hidden');
+        }
+      } catch (err) {
+        if (errBox) {
+          errBox.textContent = 'Network error submitting your quote. Please try again.';
+          errBox.classList.remove('hidden');
+        }
+      }
     });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || 'Unable to lock in quote');
-
-    document.getElementById('bookingForm').classList.add('hidden');
-    document.querySelector('.wizard-tabs').classList.add('hidden');
-    const conf = document.getElementById('confirmationCard');
-    conf.classList.remove('hidden');
-
-    document.getElementById('confId').textContent = data.booking.id;
-    document.getElementById('confStatus').textContent = data.booking.paymentStatus;
-    document.getElementById('confSummary').textContent =
-      `Estimated $${data.booking.quote.lowEstimate} – $${data.booking.quote.highEstimate} for ${data.booking.crewSize} movers (${data.booking.hours} hrs) on ${data.booking.moveDate} (${data.booking.timeWindow}) from ${data.booking.originAddress} to ${data.booking.destinationAddress}.`;
-  } catch (err) {
-    errEl.textContent = err.message;
-    errEl.classList.remove('hidden');
-    btn.disabled = false;
-    btn.textContent = 'Lock In My Quote ($0 Today) →';
   }
-});
 
-initApp();
+  refreshQuoteDisplay();
+});

@@ -1,593 +1,137 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>QUDRA Moving &amp; Logistics | Honest Rates Starting at $109/hr</title>
-  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-zoomed.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
-</head>
-<body>
+/* =========================================================
+   POLISHED SERVICE AREAS SECTION (CALIFORNIA & NEVADA)
+   ========================================================= */
+.areas-section {
+  padding: 76px 0;
+  background: #f3f6f5;
+  border-top: 1px solid #dbe3e0;
+}
 
-  <!-- Floating Glass Header -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="#" class="brand">
-        <div>
-          <span class="brand-title" id="brandName">QUDRA</span>
-          <span class="brand-tag" id="brandTagline">MOVING &amp; HOME LOGISTICS</span>
-        </div>
-      </a>
+.areas-header {
+  text-align: center;
+  max-width: 740px;
+  margin: 0 auto 44px;
+}
 
-      <nav class="nav-menu">
-        <a href="#calculator">Instant Quote</a>
-        <a href="#rates">Launch Rates</a>
-        <a href="#areas">Service Areas</a>
-        <a href="#guarantees">Why QUDRA</a>
-      </nav>
+.areas-eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  color: #047857;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
 
-      <div class="header-cta">
-        <a href="tel:8005550199" class="phone-link" id="topPhoneLink">(800) 555-0199</a>
-        <a href="#calculator" class="btn btn-emerald btn-sm">Get Quote</a>
-      </div>
-    </div>
-  </header>
+.areas-header h2 {
+  font-size: 2.35rem;
+  color: #0f172a;
+  margin-bottom: 10px;
+  line-height: 1.15;
+}
 
-  <!-- Centered Editorial Hero + Quick Rate Strip -->
-  <section class="hero-section">
-    <div class="container hero-container">
-      <div class="promo-pill">
-        <span class="dot"></span> CALIFORNIA &amp; NEVADA COVERAGE • BEAT ANY WRITTEN MOVING QUOTE • $0 DUE TODAY
-      </div>
-      <h1>Full-Service Moving From <span class="highlight">$109/hr</span> — 2-Hour Minimum.</h1>
-      <p class="hero-lead">
-        Why pay $129–$169/hr with bloated 3-hour minimums? QUDRA gives you clean 26ft trucks, quilted furniture pads, shrink wrap, and vetted crews across California and Nevada at transparent launch rates. Pay in person when the job is done.
-      </p>
+.areas-header p {
+  color: #475569;
+  font-size: 1.02rem;
+}
 
-      <div class="hero-buttons">
-        <a href="#calculator" class="btn btn-emerald btn-lg">Build My Instant Quote →</a>
-        <a href="#areas" class="btn btn-ghost btn-lg">View CA &amp; NV Locations</a>
-      </div>
+.region-block {
+  background: #ffffff;
+  border: 1px solid #dbe3e0;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 32px;
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.05);
+}
 
-      <!-- Horizontal Rate Comparison Strip -->
-      <div class="rate-strip">
-        <div class="rate-chip">
-          <span class="chip-top">LABOR ONLY (2 CREW)</span>
-          <strong class="chip-price">$79<span>/hr</span></strong>
-          <span class="chip-sub">2-hr min • Load/Unload</span>
-        </div>
-        <div class="rate-chip active-chip">
-          <span class="chip-badge">BEST VALUE</span>
-          <span class="chip-top">2 MOVERS + TRUCK</span>
-          <strong class="chip-price">$109<span>/hr</span></strong>
-          <span class="chip-sub">2-hr min • First 10 mi free</span>
-        </div>
-        <div class="rate-chip">
-          <span class="chip-top">3 MOVERS + TRUCK</span>
-          <strong class="chip-price">$149<span>/hr</span></strong>
-          <span class="chip-sub">2-hr min • 2–3 BR Homes</span>
-        </div>
-        <div class="rate-chip">
-          <span class="chip-top">4 MOVERS + TRUCK</span>
-          <strong class="chip-price">$189<span>/hr</span></strong>
-          <span class="chip-sub">2-hr min • 4+ BR / Offices</span>
-        </div>
-      </div>
-    </div>
-  </section>
+.region-banner {
+  min-height: 185px;
+  background-size: cover;
+  background-position: center 62%;
+  display: flex;
+  align-items: flex-end;
+  padding: 26px 32px;
+  position: relative;
+}
 
-  <!-- Interactive 3-Step Quote Wizard Section -->
-  <section id="calculator" class="calc-section">
-    <div class="container">
-      <!-- Live Sticky Top Price Command Bar -->
-      <div class="live-price-bar">
-        <div class="price-bar-left">
-          <span class="live-label">LIVE ESTIMATE RANGE</span>
-          <div class="live-numbers">
-            <span id="estLow">$253</span> <span class="sep">–</span> <span id="estHigh">$283</span>
-          </div>
-          <span class="live-summary" id="estMeta">2 movers + truck • 2 hrs • ~10 miles</span>
-        </div>
-        <div class="price-bar-right">
-          <div class="mini-breakdown">
-            <span>Crew: <strong id="bdLabor">$218</strong></span>
-            <span>Truck/Mi: <strong id="bdTravel">$35</strong></span>
-            <span>Stairs: <strong id="bdStairs">$0</strong></span>
-            <span>Extras/Boxes: <strong id="bdExtras">$0</strong></span>
-          </div>
-          <button type="button" class="btn btn-gold btn-sm" onclick="goToStep(3)">Lock In Rate →</button>
-        </div>
-      </div>
+.region-banner-text {
+  color: #ffffff;
+  z-index: 2;
+}
 
-      <!-- 3-Step Navigation Tabs -->
-      <div class="wizard-tabs">
-        <button type="button" class="w-tab active" data-step="1" onclick="goToStep(1)">
-          <span class="w-num">1</span> Route, Truck &amp; Crew
-        </button>
-        <button type="button" class="w-tab" data-step="2" onclick="goToStep(2)">
-          <span class="w-num">2</span> Stairs, Heavy Items &amp; Supplies
-        </button>
-        <button type="button" class="w-tab" data-step="3" onclick="goToStep(3)">
-          <span class="w-num">3</span> Date &amp; Lock In Quote
-        </button>
-      </div>
+.state-pill {
+  display: inline-block;
+  background: #f59e0b;
+  color: #0f172a;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
 
-      <!-- Main Form Shell -->
-      <form id="bookingForm" class="wizard-shell" autocomplete="off">
+.region-banner-text h3 {
+  font-size: 1.85rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #ffffff !important;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+  margin: 0;
+}
 
-        <!-- STEP 1: ROUTE, TRUCK & CREW -->
-        <div class="wizard-panel active" id="panel-1">
-          <div class="panel-head">
-            <h2>Where are we moving you?</h2>
-            <p>Start typing your California or Nevada addresses below and click a suggestion—we'll calculate driving distance automatically.</p>
-          </div>
+.city-pills-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 11px 12px;
+  padding: 26px 28px 30px;
+  background: #ffffff;
+}
 
-          <div class="address-grid">
-            <div class="field autocomplete-wrap">
-              <label for="originAddress">PICKUP STREET ADDRESS *</label>
-              <div class="input-icon-box">
-                <span class="in-icon">📍</span>
-                <input type="text" id="originAddress" name="originAddress" placeholder="Start typing pickup address..." required />
-              </div>
-              <ul class="suggestions-list hidden" id="originSuggestions"></ul>
-            </div>
+.city-pill {
+  appearance: none;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  padding: 9px 18px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #0f172a;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+  transition: all 0.16s ease;
+}
 
-            <div class="field autocomplete-wrap">
-              <label for="destinationAddress">DROP-OFF STREET ADDRESS *</label>
-              <div class="input-icon-box">
-                <span class="in-icon">🏁</span>
-                <input type="text" id="destinationAddress" name="destinationAddress" placeholder="Start typing drop-off address..." required />
-              </div>
-              <ul class="suggestions-list hidden" id="destSuggestions"></ul>
-            </div>
-          </div>
+.city-pill:hover {
+  background: #ecfdf5;
+  border-color: #047857;
+  color: #064e3b;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(4, 120, 87, 0.14);
+}
 
-          <div class="route-status-bar">
-            <span class="route-badge" id="distancePill">🛣️ Estimated Distance: ~10 miles (First 10 mi FREE)</span>
-            <div class="manual-miles-box">
-              <label for="distanceMiles">Miles:</label>
-              <input type="number" id="distanceMiles" name="distanceMiles" min="0" max="3000" value="10" />
-              <span class="hint-text" id="distanceStatus">Auto-updates on address select</span>
-            </div>
-          </div>
-
-          <div class="config-grid-3">
-            <div class="field">
-              <label for="truckNeeded">SERVICE TYPE</label>
-              <select id="truckNeeded" name="truckNeeded">
-                <option value="with-truck" selected>Full Service (Truck + Movers)</option>
-                <option value="labor-only">Labor Only (Load/Unload Your Truck/POD)</option>
-              </select>
-            </div>
-
-            <div class="field">
-              <label for="crewSize">CREW SIZE</label>
-              <select id="crewSize" name="crewSize">
-                <option value="2" selected>2 Movers ($109/hr w/ truck • $79/hr labor)</option>
-                <option value="3">3 Movers ($149/hr w/ truck • $109/hr labor)</option>
-                <option value="4">4 Movers ($189/hr w/ truck • $139/hr labor)</option>
-              </select>
-            </div>
-
-            <div class="field">
-              <label for="hours">ESTIMATED HOURS (2-HR MIN)</label>
-              <select id="hours" name="hours">
-                <option value="2" selected>2 hours (Launch Minimum)</option>
-                <option value="3">3 hours</option>
-                <option value="4">4 hours</option>
-                <option value="5">5 hours</option>
-                <option value="6">6 hours</option>
-                <option value="7">7 hours</option>
-                <option value="8">8 hours</option>
-                <option value="10">10 hours</option>
-                <option value="12">12 hours</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="panel-footer">
-            <span></span>
-            <button type="button" class="btn btn-emerald btn-lg" onclick="goToStep(2)">Next: Stairs &amp; Extras →</button>
-          </div>
-        </div>
-
-        <!-- STEP 2: STAIRS, SPECIALTY ITEMS & SUPPLIES -->
-        <div class="wizard-panel" id="panel-2">
-          <div class="panel-head">
-            <h2>Stairs, Heavy Items &amp; Packing Supplies</h2>
-            <p>Everything is optional. Add only what applies to your move so there are zero surprises on move day.</p>
-          </div>
-
-          <div class="two-col-split">
-            <div>
-              <h4 class="sub-heading">STAIR FLIGHTS (IF NO ELEVATOR)</h4>
-              <div class="address-grid">
-                <div class="field">
-                  <label for="stairsPickup">PICKUP STAIRS</label>
-                  <select id="stairsPickup" name="stairsPickup">
-                    <option value="0" selected>Ground floor / Elevator ($0)</option>
-                    <option value="1">1 flight (+$20)</option>
-                    <option value="2">2 flights (+$40)</option>
-                    <option value="3">3 flights (+$60)</option>
-                    <option value="4">4+ flights (+$80)</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label for="stairsDropoff">DROP-OFF STAIRS</label>
-                  <select id="stairsDropoff" name="stairsDropoff">
-                    <option value="0" selected>Ground floor / Elevator ($0)</option>
-                    <option value="1">1 flight (+$20)</option>
-                    <option value="2">2 flights (+$40)</option>
-                    <option value="3">3 flights (+$60)</option>
-                    <option value="4">4+ flights (+$80)</option>
-                  </select>
-                </div>
-              </div>
-
-              <h4 class="sub-heading" style="margin-top:20px;">SPECIALTY &amp; HEAVY ITEMS</h4>
-              <div class="pill-grid">
-                <label class="toggle-chip">
-                  <input type="checkbox" name="specialtyItems" value="over200" />
-                  <span>Over 200 lbs (+$125)</span>
-                </label>
-                <label class="toggle-chip">
-                  <input type="checkbox" name="specialtyItems" value="piano_upright" />
-                  <span>Upright Piano (+$295)</span>
-                </label>
-                <label class="toggle-chip">
-                  <input type="checkbox" name="specialtyItems" value="safe_small" />
-                  <span>Small Safe (+$295)</span>
-                </label>
-                <label class="toggle-chip">
-                  <input type="checkbox" name="specialtyItems" value="pool_table" />
-                  <span>Pool Table (+$350)</span>
-                </label>
-                <label class="toggle-chip">
-                  <input type="checkbox" name="specialtyItems" value="piano_grand" />
-                  <span>Grand Piano (+$525)</span>
-                </label>
-                <label class="toggle-chip">
-                  <input type="checkbox" name="specialtyItems" value="safe_large" />
-                  <span>Large Safe (+$525)</span>
-                </label>
-              </div>
-            </div>
-
-            <div>
-              <h4 class="sub-heading">MOVING SUPPLIES (DELIVERED ON MOVE DAY)</h4>
-              <div class="supplies-list">
-                <div class="sup-row">
-                  <span>Small Box <em>$2.50</em></span>
-                  <input type="number" min="0" max="200" value="0" data-supply="smallBox" />
-                </div>
-                <div class="sup-row">
-                  <span>Medium Box <em>$4</em></span>
-                  <input type="number" min="0" max="200" value="0" data-supply="mediumBox" />
-                </div>
-                <div class="sup-row">
-                  <span>Large Box <em>$6</em></span>
-                  <input type="number" min="0" max="200" value="0" data-supply="largeBox" />
-                </div>
-                <div class="sup-row">
-                  <span>Wardrobe Box <em>$20</em></span>
-                  <input type="number" min="0" max="200" value="0" data-supply="wardrobeBox" />
-                </div>
-                <div class="sup-row">
-                  <span>Packing Tape <em>$4</em></span>
-                  <input type="number" min="0" max="200" value="0" data-supply="packingTape" />
-                </div>
-                <div class="sup-row">
-                  <span>Bubble Wrap <em>$9</em></span>
-                  <input type="number" min="0" max="200" value="0" data-supply="bubbleWrap" />
-                </div>
-                <div class="sup-row">
-                  <span>Shrink Wrap Roll <em>$20</em></span>
-                  <input type="number" min="0" max="200" value="0" data-supply="shrinkWrap" />
-                </div>
-                <div class="sup-row">
-                  <span>Moving Blankets <em>$12</em></span>
-                  <input type="number" min="0" max="200" value="0" data-supply="movingBlankets" />
-                </div>
-                <div class="sup-row">
-                  <span>Moving Straps <em>$9</em></span>
-                  <input type="number" min="0" max="200" value="0" data-supply="movingStraps" />
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="panel-footer">
-            <button type="button" class="btn btn-ghost" onclick="goToStep(1)">← Back to Route</button>
-            <button type="button" class="btn btn-emerald btn-lg" onclick="goToStep(3)">Next: Lock In Date →</button>
-          </div>
-        </div>
-
-        <!-- STEP 3: DATE & LOCK IN QUOTE -->
-        <div class="wizard-panel" id="panel-3">
-          <div class="panel-head">
-            <h2>Lock In Your Launch Rate</h2>
-            <p><strong>$0 due today.</strong> No credit card required—you pay in person when your move is finished.</p>
-          </div>
-
-          <div class="config-grid-3">
-            <div class="field">
-              <label for="fullName">FULL NAME *</label>
-              <input type="text" id="fullName" name="fullName" placeholder="Jordan Taylor" required />
-            </div>
-            <div class="field">
-              <label for="phone">MOBILE PHONE *</label>
-              <input type="tel" id="phone" name="phone" placeholder="(555) 234-5678" required />
-            </div>
-            <div class="field">
-              <label for="email">EMAIL ADDRESS</label>
-              <input type="email" id="email" name="email" placeholder="jordan@email.com" />
-            </div>
-          </div>
-
-          <div class="address-grid" style="margin-top:14px;">
-            <div class="field">
-              <label for="moveDate">PREFERRED MOVE DATE *</label>
-              <input type="date" id="moveDate" name="moveDate" required />
-            </div>
-            <div class="field">
-              <label for="timeWindow">ARRIVAL WINDOW</label>
-              <select id="timeWindow" name="timeWindow">
-                <option value="Morning (8:00 AM - 10:00 AM)">Morning (8:00 AM – 10:00 AM)</option>
-                <option value="Midday (11:00 AM - 1:00 PM)">Midday (11:00 AM – 1:00 PM)</option>
-                <option value="Afternoon (2:00 PM - 4:00 PM)">Afternoon (2:00 PM – 4:00 PM)</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="field" style="margin-top:14px;">
-            <label for="notes">SPECIAL NOTES OR INVENTORY LIST</label>
-            <textarea id="notes" name="notes" rows="3" placeholder="Gate codes, elevator reservation times, bulky furniture items, or questions..."></textarea>
-          </div>
-
-          <div id="formError" class="error-box hidden"></div>
-
-          <div class="panel-footer">
-            <button type="button" class="btn btn-ghost" onclick="goToStep(2)">← Back to Extras</button>
-            <button type="submit" id="submitQuoteBtn" class="btn btn-emerald btn-lg">Lock In My Quote ($0 Today) →</button>
-          </div>
-        </div>
-      </form>
-
-      <!-- Confirmation State -->
-      <div id="confirmationCard" class="confirm-box hidden">
-        <div class="confirm-badge">✓ QUOTE LOCKED IN</div>
-        <h2>We've Reserved Your Estimate!</h2>
-        <p class="confirm-ref">Reference ID: <strong id="confId">QD-000000</strong> • Payment: <strong id="confStatus">Pay In Person on Move Day</strong></p>
-        <p id="confSummary" class="confirm-details"></p>
-        <button type="button" class="btn btn-emerald" onclick="location.reload()">Start Another Quote</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- Rate Comparison Table Section -->
-  <section id="rates" class="rates-section">
-    <div class="container">
-      <div class="sec-title">
-        <span>TRANSPARENT LAUNCH PRICING</span>
-        <h2>How QUDRA Beats Traditional Movers</h2>
-        <p>Most moving companies lock you into $129–$169/hr with a 3-hour minimum before your first box is even lifted.</p>
-      </div>
-
-      <div class="compare-table-wrap">
-        <table class="compare-table">
-          <thead>
-            <tr>
-              <th>Package</th>
-              <th>Typical Competitors</th>
-              <th class="qudra-col">QUDRA Launch Rate</th>
-              <th>Minimum</th>
-              <th>Included Equipment</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>2 Movers + 20ft Truck</strong></td>
-              <td>$129 – $159/hr (3-hr min)</td>
-              <td class="qudra-col"><strong>$109/hr</strong></td>
-              <td><strong>2 Hours</strong></td>
-              <td>Blankets, Dollies, Shrink Wrap, Straps</td>
-            </tr>
-            <tr>
-              <td><strong>3 Movers + 26ft Truck</strong></td>
-              <td>$169 – $219/hr (3-hr min)</td>
-              <td class="qudra-col"><strong>$149/hr</strong></td>
-              <td><strong>2 Hours</strong></td>
-              <td>Blankets, Dollies, Shrink Wrap, Straps</td>
-            </tr>
-            <tr>
-              <td><strong>4 Movers + 26ft Truck</strong></td>
-              <td>$209 – $269/hr (3-hr min)</td>
-              <td class="qudra-col"><strong>$189/hr</strong></td>
-              <td><strong>2 Hours</strong></td>
-              <td>Blankets, Dollies, Shrink Wrap, Straps</td>
-            </tr>
-            <tr>
-              <td><strong>Labor Only (2 Movers)</strong></td>
-              <td>$99 – $125/hr</td>
-              <td class="qudra-col"><strong>$79/hr</strong></td>
-              <td><strong>2 Hours</strong></td>
-              <td>Dollies, Tools &amp; Furniture Pads</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- Service Providing Areas (California & Nevada) -->
-  <section id="areas" class="areas-section">
-    <div class="container">
-      <div class="areas-header">
-        <span class="areas-eyebrow">CALIFORNIA &amp; NEVADA STATEWIDE DISPATCH</span>
-        <h2>Our Service Areas</h2>
-        <p>Local moves, same-day crew support, and direct CA ↔ NV interstate relocations across every major metro. Click any city below to start your quote.</p>
-      </div>
-
-      <!-- Region 1: San Diego & South Coast -->
-      <div class="region-block">
-        <div class="region-banner" style="background-image: linear-gradient(90deg, rgba(6, 78, 59, 0.88) 0%, rgba(15, 23, 42, 0.35) 100%), url('/images/area-sandiego.jpg');">
-          <div class="region-banner-text">
-            <span class="state-pill">CALIFORNIA • SOUTH COAST</span>
-            <h3>San Diego &amp; North County</h3>
-          </div>
-        </div>
-        <div class="city-grid">
-          <a href="#calculator" class="city-link" onclick="selectServiceCity('San Diego, CA')">San Diego</a>
-          <a href="#calculator" class="city-link" onclick="selectServiceCity('San Marcos, CA')">San Marcos</a>
-          <a href="#calculator" class="city-link" onclick="selectServiceCity('Carlsbad, CA')">Carlsbad</a>
-          <a href="#calculator" class="city-link" onclick="selectServiceCity('Oceanside, CA')">Oceanside</a>
-          <a href="#calculator" class="city-link" onclick="selectServiceCity('Escondido, CA')">Escondido</a>
-          <a href="#calculator" class="city-link" onclick="selectServiceCity('Vista, CA')">Vista</a>
-          <a href="#calculator" class="city-link" onclick="selectServiceCity('Encinitas, CA')">Encinitas</a>
-          <a href="#calculator" class="city-link" onclick="selectServiceCity('Chula Vista, CA')">Chula Vista</a>
-          <a href="#calculator" class="city-link" onclick="selectServiceCity('El Cajon, CA')">El Cajon</a>
-          <a href="#calculator" class="city-link" onclick="selectServiceCity('La Jolla, CA')">La Jolla</a>
-          <a href="#calculator" class="city-link" onclick="selectServiceCity('Poway, CA')">Poway</a>
-          <a href="#calculator" class="city-link" onclick="selectServiceCity('Temecula, CA')">Temecula</a>
-        </div>
-      </div>
-
-      <!-- Region 2: Los Angeles, Orange County & Inland Empire -->
-      <div class="region-block">
-        <div class="region-banner" style="background-image: linear-gradient(90deg, rgba(6, 78, 59, 0.88) 0%, rgba(15, 23, 42, 0.35) 100%), url('/images/area-losangeles.jpg');">
-          <div class="region-banner-text">
-            <span class="state-pill">CALIFORNIA • SOCAL METRO</span>
-            <h3>Los Angeles, Orange County &amp; Inland Empire</h3>
-          </div>
-        </div>
-        <div class="city-grid">
-          <a href="#calculator" class="city-link" onclick="selectServiceCity('Los Angeles, CA')">Los Angeles</a>
-          <a href="#calculator" class="city-link" onclick="selectServiceCity('Long Beach, CA')">Long Beach</a>
-          <a href="#calculator" class="city-link" onclick="selectServiceCity('Santa Monica, CA')">Santa Monica</a>
-          <a href="#calculator" class="city-link" onclick="selectServiceCity('Pasadena, CA')">Pasadena</a>
-          <a href="#calculator" class="city-link" onclick="selectServiceCity('Burbank, CA')">Burbank</a>
-          <a href="#calculator" class="city-link" onclick="selectServiceCity('Glendale, CA')">Glendale</a>
-          <a href="#calculator" class="city-link" onclick="selectServiceCity('Irvine, CA')">Irvine</a>
-          <a href="#calculator" class="city-link" onclick="selectServiceCity('Anaheim, CA')">Anaheim</a>
-          <a href="#calculator" class="city-link" onclick="selectServiceCity('Santa Ana, CA')">Santa Ana</a>
-          <a href="#calculator" class="city-link" onclick="selectServiceCity('Huntington Beach, CA')">Huntington Beach</a>
-          <a href="#calculator" class="city-link" onclick="selectServiceCity('Newport Beach, CA')">Newport Beach</a>
-          <a href="#calculator" class="city-link" onclick="selectServiceCity('Riverside, CA')">Riverside</a>
-          <a href="#calculator" class="city-link" onclick="selectServiceCity('San Bernardino, CA')">San Bernardino</a>
-          <a href="#calculator" class="city-link" onclick="selectServiceCity('Ontario, CA')">Ontario</a>
-          <a href="#calculator" class="city-link" onclick="selectServiceCity('Corona, CA')">Corona</a>
-          <a href="#calculator" class="city-link" onclick="selectServiceCity('Palm Springs, CA')">Palm Springs</a>
-        </div>
-      </div>
-
-      <!-- Region 3: Bay Area, Sacramento & Central California -->
-      <div class="region-block">
-        <div class="region-banner" style="background-image: linear-gradient(90deg, rgba(6, 78, 59, 0.88) 0%, rgba(15, 23, 42, 0.35) 100%), url('/images/area-bayarea.jpg');">
-          <div class="region-banner-text">
-            <span class="state-pill">CALIFORNIA • NORCAL &amp; CENTRAL</span>
-            <h3>San Francisco Bay Area, Sacramento &amp; Central Valley</h3>
-          </div>
-        </div>
-        <div class="city-grid">
-          <a href="#calculator" class="city-link" onclick="selectServiceCity('San Francisco, CA')">San Francisco</a>
-          <a href="#calculator" class="city-link" onclick="selectServiceCity('San Jose, CA')">San Jose</a>
-          <a href="#calculator" class="city-link" onclick="selectServiceCity('Oakland, CA')">Oakland</a>
-          <a href="#calculator" class="city-link" onclick="selectServiceCity('Fremont, CA')">Fremont</a>
-          <a href="#calculator" class="city-link" onclick="selectServiceCity('Berkeley, CA')">Berkeley</a>
-          <a href="#calculator" class="city-link" onclick="selectServiceCity('Palo Alto, CA')">Palo Alto</a>
-          <a href="#calculator" class="city-link" onclick="selectServiceCity('Santa Clara, CA')">Santa Clara</a>
-          <a href="#calculator" class="city-link" onclick="selectServiceCity('Walnut Creek, CA')">Walnut Creek</a>
-          <a href="#calculator" class="city-link" onclick="selectServiceCity('Santa Rosa, CA')">Santa Rosa</a>
-          <a href="#calculator" class="city-link" onclick="selectServiceCity('Sacramento, CA')">Sacramento</a>
-          <a href="#calculator" class="city-link" onclick="selectServiceCity('Roseville, CA')">Roseville</a>
-          <a href="#calculator" class="city-link" onclick="selectServiceCity('Elk Grove, CA')">Elk Grove</a>
-          <a href="#calculator" class="city-link" onclick="selectServiceCity('Fresno, CA')">Fresno</a>
-          <a href="#calculator" class="city-link" onclick="selectServiceCity('Bakersfield, CA')">Bakersfield</a>
-          <a href="#calculator" class="city-link" onclick="selectServiceCity('Stockton, CA')">Stockton</a>
-          <a href="#calculator" class="city-link" onclick="selectServiceCity('Modesto, CA')">Modesto</a>
-        </div>
-      </div>
-
-      <!-- Region 4: Las Vegas, Reno & All Nevada -->
-      <div class="region-block">
-        <div class="region-banner" style="background-image: linear-gradient(90deg, rgba(6, 78, 59, 0.88) 0%, rgba(15, 23, 42, 0.35) 100%), url('/images/area-nevada.jpg');">
-          <div class="region-banner-text">
-            <span class="state-pill">NEVADA • STATEWIDE</span>
-            <h3>Las Vegas Valley, Reno &amp; Northern Nevada</h3>
-          </div>
-        </div>
-        <div class="city-grid">
-          <a href="#calculator" class="city-link" onclick="selectServiceCity('Las Vegas, NV')">Las Vegas</a>
-          <a href="#calculator" class="city-link" onclick="selectServiceCity('Henderson, NV')">Henderson</a>
-          <a href="#calculator" class="city-link" onclick="selectServiceCity('North Las Vegas, NV')">North Las Vegas</a>
-          <a href="#calculator" class="city-link" onclick="selectServiceCity('Summerlin, NV')">Summerlin</a>
-          <a href="#calculator" class="city-link" onclick="selectServiceCity('Paradise, NV')">Paradise</a>
-          <a href="#calculator" class="city-link" onclick="selectServiceCity('Spring Valley, NV')">Spring Valley</a>
-          <a href="#calculator" class="city-link" onclick="selectServiceCity('Enterprise, NV')">Enterprise</a>
-          <a href="#calculator" class="city-link" onclick="selectServiceCity('Boulder City, NV')">Boulder City</a>
-          <a href="#calculator" class="city-link" onclick="selectServiceCity('Reno, NV')">Reno</a>
-          <a href="#calculator" class="city-link" onclick="selectServiceCity('Sparks, NV')">Sparks</a>
-          <a href="#calculator" class="city-link" onclick="selectServiceCity('Carson City, NV')">Carson City</a>
-          <a href="#calculator" class="city-link" onclick="selectServiceCity('Incline Village, NV')">Lake Tahoe / Incline Village</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Guarantees Section -->
-  <section id="guarantees" class="guarantees-section">
-    <div class="container">
-      <div class="features-grid">
-        <div class="feature-tile">
-          <div class="f-icon">🛡️</div>
-          <h3>Licensed &amp; Insured Protection</h3>
-          <p>Every piece of furniture is wrapped in thick quilted moving blankets and shrink-wrapped before leaving your door.</p>
-        </div>
-        <div class="feature-tile">
-          <div class="f-icon">⏱️</div>
-          <h3>Honest 2-Hour Minimum</h3>
-          <p>Small apartment or quick cross-town move? Don't pay for 3 hours you don't need. Our 2-hour minimum saves you $150+ right away.</p>
-        </div>
-        <div class="feature-tile">
-          <div class="f-icon">🤝</div>
-          <h3>$0 Deposit • Pay In Person</h3>
-          <p>Reserve your crew online in under a minute with zero upfront charges. Pay by card, cash, Zelle, or Venmo when finished.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="site-footer">
-    <div class="container footer-flex">
-      <div>
-        <strong id="footerBrand">QUDRA MOVING &amp; HOME LOGISTICS</strong>
-        <p>Serving All of California &amp; Nevada • Pay In Person on Move Day</p>
-      </div>
-      <div class="footer-nav">
-        <a href="#calculator">Instant Quote</a>
-        <a href="#areas">Service Areas</a>
-      </div>
-    </div>
-  </footer>
-
-  <script src="app.js"></script>
-  <script>
-    function selectServiceCity(cityLabel) {
-      const originInput = document.getElementById('originAddress');
-      if (originInput) {
-        originInput.value = cityLabel;
-        originInput.focus();
-      }
-      if (typeof goToStep === 'function') {
-        goToStep(1);
-      }
-    }
-  </script>
-</body>
-</html>
+@media (max-width: 640px) {
+  .areas-header h2 {
+    font-size: 1.8rem;
+  }
+  .region-banner {
+    min-height: 150px;
+    padding: 20px;
+  }
+  .region-banner-text h3 {
+    font-size: 1.4rem;
+  }
+  .city-pills-wrap {
+    padding: 18px 16px 22px;
+    gap: 8px;
+  }
+  .city-pill {
+    font-size: 0.85rem;
+    padding: 8px 14px;
+  }
+}

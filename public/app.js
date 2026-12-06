@@ -1,6 +1,7 @@
 let currentStep = 1;
 let originCoords = null;
 let destCoords = null;
+let approximateMode = { origin: false, dest: false };
 
 function goToStep(step) {
   currentStep = Math.max(1, Math.min(3, step));
@@ -10,6 +11,23 @@ function goToStep(step) {
   document.querySelectorAll('.wizard-panel').forEach((panel) => {
     panel.classList.toggle('active', panel.id === `panel-${currentStep}`);
   });
+}
+
+function toggleApproximate(which) {
+  approximateMode[which] = !approximateMode[which];
+  const isApprox = approximateMode[which];
+  const btn = document.getElementById(which === 'origin' ? 'approxOriginBtn' : 'approxDestBtn');
+  const input = document.getElementById(which === 'origin' ? 'originAddress' : 'destinationAddress');
+
+  if (btn) btn.classList.toggle('active', isApprox);
+  if (input) {
+    input.placeholder = isApprox
+      ? 'Approximate: enter city, neighborhood, or ZIP (e.g. San Marcos, CA)...'
+      : which === 'origin'
+        ? 'Enter street address, city, or ZIP...'
+        : 'Enter drop-off address, city, or ZIP...';
+  }
+  refreshQuoteDisplay();
 }
 
 function gatherQuotePayload() {
@@ -141,6 +159,7 @@ async function refreshQuoteDisplay() {
   const bdStairs = document.getElementById('bdStairs');
   const bdExtras = document.getElementById('bdExtras');
   const distPill = document.getElementById('distancePill');
+  const isAnyApprox = approximateMode.origin || approximateMode.dest;
 
   if (elLow) elLow.textContent = '$' + est.lowEstimate.toLocaleString();
   if (elHigh) elHigh.textContent = '$' + est.highEstimate.toLocaleString();
@@ -153,7 +172,9 @@ async function refreshQuoteDisplay() {
   if (bdStairs) bdStairs.textContent = '$' + est.stairsTotal.toLocaleString();
   if (bdExtras) bdExtras.textContent = '$' + est.extrasTotal.toLocaleString();
   if (distPill) {
-    distPill.textContent = `🛣️ Estimated Distance: ~${est.miles} miles (First 10 mi FREE)`;
+    distPill.textContent = isAnyApprox
+      ? `Approximate Distance: ~${est.miles} miles (First 10 mi FREE)`
+      : `Estimated Distance: ~${est.miles} miles (First 10 mi FREE)`;
   }
 }
 
@@ -236,6 +257,69 @@ function setupAutocomplete(inputId, listId, isOrigin) {
   });
 }
 
+async function loadConfigAndReviews() {
+  try {
+    const cfgRes = await fetch('/api/config');
+    if (cfgRes.ok) {
+      const cfg = await cfgRes.json();
+      const brandEl = document.getElementById('brandName');
+      const tagEl = document.getElementById('brandTagline');
+      const phoneEl = document.getElementById('topPhoneLink');
+      const reviewBtn = document.getElementById('writeReviewBtn');
+
+      if (brandEl && cfg.companyName) brandEl.textContent = cfg.companyName;
+      if (tagEl && cfg.companyTagline) tagEl.textContent = cfg.companyTagline;
+      if (phoneEl && cfg.companyPhone) {
+        phoneEl.textContent = cfg.companyPhone;
+        phoneEl.href = cfg.companyPhoneHref || `tel:${cfg.companyPhone.replace(/\D/g, '')}`;
+      }
+      if (reviewBtn && cfg.googleReviewUrl) {
+        reviewBtn.href = cfg.googleReviewUrl;
+      }
+    }
+  } catch (_) {}
+
+  try {
+    const revRes = await fetch('/api/reviews');
+    if (!revRes.ok) return;
+    const revData = await revRes.json();
+    const scoreEl = document.getElementById('liveRatingScore');
+    const countEl = document.getElementById('liveRatingCount');
+    const subEl = document.getElementById('reviewsSubtext');
+    const gridEl = document.getElementById('reviewsGrid');
+    const reviewBtn = document.getElementById('writeReviewBtn');
+
+    if (reviewBtn && revData.reviewUrl) {
+      reviewBtn.href = revData.reviewUrl;
+    }
+
+    if (revData.live && revData.rating !== null) {
+      const stars = '★'.repeat(Math.round(revData.rating)) + '☆'.repeat(5 - Math.round(revData.rating));
+      if (scoreEl) scoreEl.textContent = `${Number(revData.rating).toFixed(1)} / 5.0 ${stars}`;
+      if (countEl) countEl.textContent = `${revData.totalReviews} Google reviews • ${revData.placeName}`;
+      if (subEl) subEl.textContent = `Synced live from Google Business Profile for ${revData.placeName}.`;
+
+      if (gridEl && Array.isArray(revData.reviews) && revData.reviews.length > 0) {
+        gridEl.innerHTML = revData.reviews
+          .map((r) => {
+            const rStars = '★'.repeat(Math.max(1, Math.min(5, Number(r.rating) || 5)));
+            return `
+              <article class="review-card">
+                <div class="review-top">
+                  <span class="review-stars">${rStars}</span>
+                  <span class="review-time">${r.relativeTime || ''}</span>
+                </div>
+                <p class="review-text">"${(r.text || '').replace(/</g, '&lt;')}"</p>
+                <strong class="review-author">${(r.author || 'Verified Customer').replace(/</g, '&lt;')}</strong>
+              </article>
+            `;
+          })
+          .join('');
+      }
+    }
+  } catch (_) {}
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   const dateInput = document.getElementById('moveDate');
   if (dateInput && !dateInput.value) {
@@ -268,6 +352,7 @@ document.addEventListener('DOMContentLoaded', () => {
         timeWindow: document.getElementById('timeWindow')?.value || '',
         originAddress: document.getElementById('originAddress')?.value || '',
         destinationAddress: document.getElementById('destinationAddress')?.value || '',
+        approximateAddress: approximateMode.origin || approximateMode.dest,
         notes: document.getElementById('notes')?.value || ''
       };
 
@@ -293,8 +378,8 @@ document.addEventListener('DOMContentLoaded', () => {
           document.getElementById('confStatus').textContent = data.booking.paymentStatus;
           document.getElementById('confSummary').textContent =
             `${data.booking.fullName} • ${data.booking.moveDate} (${data.booking.timeWindow}) • ` +
-            `${data.booking.originAddress} → ${data.booking.destinationAddress} • ` +
-            `Estimate: $${data.booking.quote.lowEstimate.toLocaleString()} – $${data.booking.quote.highEstimate.toLocaleString()}`;
+            `${data.booking.originAddress} -> ${data.booking.destinationAddress} • ` +
+            `Estimate: $${data.booking.quote.lowEstimate.toLocaleString()} - $${data.booking.quote.highEstimate.toLocaleString()}`;
           conf.classList.remove('hidden');
         }
       } catch (err) {
@@ -307,4 +392,5 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   refreshQuoteDisplay();
+  loadConfigAndReviews();
 });

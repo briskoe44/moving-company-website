@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 
   <script type="application/ld+json">
   {
@@ -67,6 +67,7 @@
         <a href="#calculator">Instant Quote</a>
         <a href="#rates">Launch Rates</a>
         <a href="#services">Same-Day &amp; Junk</a>
+        <a href="#reviews">Google Reviews</a>
         <a href="#areas">Service Areas</a>
       </nav>
 
@@ -88,7 +89,7 @@
       </p>
 
       <div class="hero-buttons">
-        <a href="#calculator" class="btn btn-emerald btn-lg">Build My Instant Quote →</a>
+        <a href="#calculator" class="btn btn-emerald btn-lg">Build My Instant Quote</a>
         <a href="#areas" class="btn btn-ghost btn-lg">View CA &amp; NV Locations</a>
       </div>
 
@@ -135,7 +136,7 @@
             <span>Stairs: <strong id="bdStairs">$0</strong></span>
             <span>Extras/Boxes: <strong id="bdExtras">$0</strong></span>
           </div>
-          <button type="button" class="btn btn-gold btn-sm" onclick="goToStep(3)">Lock In Rate →</button>
+          <button type="button" class="btn btn-gold btn-sm" onclick="goToStep(3)">Lock In Rate</button>
         </div>
       </div>
 
@@ -155,31 +156,31 @@
         <div class="wizard-panel active" id="panel-1">
           <div class="panel-head">
             <h2>Where do you need our crew?</h2>
-            <p>Start typing your California or Nevada address below—for junk removal or labor-only, enter the pickup address in both fields.</p>
+            <p>Start typing your California or Nevada address below, or click Approximate Address to estimate by city or ZIP first.</p>
           </div>
 
           <div class="address-grid">
             <div class="field autocomplete-wrap">
-              <label for="originAddress">PICKUP / SERVICE ADDRESS *</label>
-              <div class="input-icon-box">
-                <span class="in-icon">📍</span>
-                <input type="text" id="originAddress" name="originAddress" placeholder="Start typing pickup address..." required />
+              <div class="field-top-row">
+                <label for="originAddress">PICKUP / SERVICE ADDRESS *</label>
+                <button type="button" class="approx-btn" id="approxOriginBtn" onclick="toggleApproximate('origin')">Approximate Address</button>
               </div>
+              <input type="text" id="originAddress" name="originAddress" placeholder="Enter street address, city, or ZIP..." required />
               <ul class="suggestions-list hidden" id="originSuggestions"></ul>
             </div>
 
             <div class="field autocomplete-wrap">
-              <label for="destinationAddress">DROP-OFF ADDRESS (OR SAME FOR JUNK/LABOR) *</label>
-              <div class="input-icon-box">
-                <span class="in-icon">🏁</span>
-                <input type="text" id="destinationAddress" name="destinationAddress" placeholder="Start typing drop-off address..." required />
+              <div class="field-top-row">
+                <label for="destinationAddress">DROP-OFF ADDRESS *</label>
+                <button type="button" class="approx-btn" id="approxDestBtn" onclick="toggleApproximate('dest')">Approximate Address</button>
               </div>
+              <input type="text" id="destinationAddress" name="destinationAddress" placeholder="Enter drop-off address, city, or ZIP..." required />
               <ul class="suggestions-list hidden" id="destSuggestions"></ul>
             </div>
           </div>
 
           <div class="route-status-bar">
-            <span class="route-badge" id="distancePill">🛣️ Estimated Distance: ~10 miles (First 10 mi FREE)</span>
+            <span class="route-badge" id="distancePill">Estimated Distance: ~10 miles (First 10 mi FREE)</span>
             <div class="manual-miles-box">
               <label for="distanceMiles">Miles:</label>
               <input type="number" id="distanceMiles" name="distanceMiles" min="0" max="3000" value="10" />
@@ -223,7 +224,7 @@
 
           <div class="panel-footer">
             <span></span>
-            <button type="button" class="btn btn-emerald btn-lg" onclick="goToStep(2)">Next: Stairs &amp; Extras →</button>
+            <button type="button" class="btn btn-emerald btn-lg" onclick="goToStep(2)">Next: Stairs &amp; Extras</button>
           </div>
         </div>
 
@@ -332,8 +333,8 @@
           </div>
 
           <div class="panel-footer">
-            <button type="button" class="btn btn-ghost" onclick="goToStep(1)">← Back to Route</button>
-            <button type="button" class="btn btn-emerald btn-lg" onclick="goToStep(3)">Next: Lock In Date →</button>
+            <button type="button" class="btn btn-ghost" onclick="goToStep(1)">Back to Route</button>
+            <button type="button" class="btn btn-emerald btn-lg" onclick="goToStep(3)">Next: Lock In Date</button>
           </div>
         </div>
 
@@ -366,7 +367,7 @@
             <div class="field">
               <label for="timeWindow">ARRIVAL WINDOW</label>
               <select id="timeWindow" name="timeWindow">
-                <option value="Same-Day / Last-Minute Dispatch (Next Available Crew)">⚡ Same-Day / Last-Minute Dispatch (ASAP)</option>
+                <option value="Same-Day / Last-Minute Dispatch (Next Available Crew)">Same-Day / Last-Minute Dispatch (ASAP)</option>
                 <option value="Morning (8:00 AM - 10:00 AM)" selected>Morning (8:00 AM – 10:00 AM)</option>
                 <option value="Midday (11:00 AM - 1:00 PM)">Midday (11:00 AM – 1:00 PM)</option>
                 <option value="Afternoon (2:00 PM - 4:00 PM)">Afternoon (2:00 PM – 4:00 PM)</option>
@@ -382,14 +383,14 @@
           <div id="formError" class="error-box hidden"></div>
 
           <div class="panel-footer">
-            <button type="button" class="btn btn-ghost" onclick="goToStep(2)">← Back to Extras</button>
-            <button type="submit" id="submitQuoteBtn" class="btn btn-emerald btn-lg">Lock In My Quote ($0 Today) →</button>
+            <button type="button" class="btn btn-ghost" onclick="goToStep(2)">Back to Extras</button>
+            <button type="submit" id="submitQuoteBtn" class="btn btn-emerald btn-lg">Lock In My Quote ($0 Today)</button>
           </div>
         </div>
       </form>
 
       <div id="confirmationCard" class="confirm-box hidden">
-        <div class="confirm-badge">✓ QUOTE LOCKED IN</div>
+        <div class="confirm-badge">QUOTE LOCKED IN</div>
         <h2>We've Reserved Your Estimate!</h2>
         <p class="confirm-ref">Reference ID: <strong id="confId">QD-000000</strong> • Payment: <strong id="confStatus">Pay In Person on Move Day</strong></p>
         <p id="confSummary" class="confirm-details"></p>
@@ -461,19 +462,42 @@
       </div>
       <div class="features-grid">
         <div class="feature-tile">
-          <div class="f-icon">⚡</div>
           <h3>Same-Day &amp; Last-Minute Moving</h3>
           <p>Mover canceled on you or lease ending today? Our standby crews across California and Nevada deploy fast for urgent apartment, home, and office moves with zero surge fees.</p>
         </div>
         <div class="feature-tile">
-          <div class="f-icon">🚛</div>
           <h3>Junk Removal &amp; Hauling</h3>
           <p>Clearing out old couches, mattresses, appliances, yard debris, or a full garage? Our crew loads, sweeps up, and hauls away unwanted items responsibly at honest rates.</p>
         </div>
         <div class="feature-tile">
-          <div class="f-icon">🛡️</div>
           <h3>2-Hour Minimum • $0 Deposit</h3>
           <p>Every piece of furniture is padded in quilted moving blankets and shrink-wrapped. Reserve online in 60 seconds and pay by card, cash, Zelle, or Venmo when finished.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews" class="reviews-section">
+    <div class="container">
+      <div class="reviews-header">
+        <div>
+          <span class="areas-eyebrow">VERIFIED CUSTOMER FEEDBACK</span>
+          <h2>Live Google Reviews</h2>
+          <p id="reviewsSubtext">Connect <code>GOOGLE_PLACES_API_KEY</code> and <code>GOOGLE_PLACE_ID</code> in Railway to sync live ratings automatically.</p>
+        </div>
+        <div class="reviews-actions">
+          <div class="rating-summary-box" id="ratingSummaryBox">
+            <strong id="liveRatingScore">Google Business</strong>
+            <span id="liveRatingCount">Ready to connect live feed</span>
+          </div>
+          <a id="writeReviewBtn" href="https://search.google.com/local/writereview" target="_blank" rel="noopener" class="btn btn-emerald btn-sm">Leave a Google Review</a>
+        </div>
+      </div>
+
+      <div id="reviewsGrid" class="reviews-grid">
+        <div class="review-empty-card">
+          <h3>Live Google Reviews Feed</h3>
+          <p>Once <code>GOOGLE_PLACES_API_KEY</code> and <code>GOOGLE_PLACE_ID</code> are added to your Railway environment variables, your live star rating, total review count, and latest customer reviews appear here automatically.</p>
         </div>
       </div>
     </div>
@@ -495,22 +519,22 @@
           </div>
         </div>
         <div class="city-pills-wrap">
-          <button type="button" class="city-pill" onclick="selectServiceCity('San Diego, CA')">📍 San Diego</button>
-          <button type="button" class="city-pill" onclick="selectServiceCity('San Marcos, CA')">📍 San Marcos</button>
-          <button type="button" class="city-pill" onclick="selectServiceCity('Oceanside, CA')">📍 Oceanside</button>
-          <button type="button" class="city-pill" onclick="selectServiceCity('Carlsbad, CA')">📍 Carlsbad</button>
-          <button type="button" class="city-pill" onclick="selectServiceCity('Escondido, CA')">📍 Escondido</button>
-          <button type="button" class="city-pill" onclick="selectServiceCity('Encinitas, CA')">📍 Encinitas</button>
-          <button type="button" class="city-pill" onclick="selectServiceCity('Vista, CA')">📍 Vista</button>
-          <button type="button" class="city-pill" onclick="selectServiceCity('Del Mar, CA')">📍 Del Mar</button>
-          <button type="button" class="city-pill" onclick="selectServiceCity('La Jolla, CA')">📍 La Jolla</button>
-          <button type="button" class="city-pill" onclick="selectServiceCity('Chula Vista, CA')">📍 Chula Vista</button>
-          <button type="button" class="city-pill" onclick="selectServiceCity('El Cajon, CA')">📍 El Cajon</button>
-          <button type="button" class="city-pill" onclick="selectServiceCity('La Mesa, CA')">📍 La Mesa</button>
-          <button type="button" class="city-pill" onclick="selectServiceCity('Poway, CA')">📍 Poway</button>
-          <button type="button" class="city-pill" onclick="selectServiceCity('Rancho Bernardo, CA')">📍 Rancho Bernardo</button>
-          <button type="button" class="city-pill" onclick="selectServiceCity('Coronado, CA')">📍 Coronado</button>
-          <button type="button" class="city-pill" onclick="selectServiceCity('National City, CA')">📍 National City</button>
+          <button type="button" class="city-pill" onclick="selectServiceCity('San Diego, CA')">San Diego</button>
+          <button type="button" class="city-pill" onclick="selectServiceCity('San Marcos, CA')">San Marcos</button>
+          <button type="button" class="city-pill" onclick="selectServiceCity('Oceanside, CA')">Oceanside</button>
+          <button type="button" class="city-pill" onclick="selectServiceCity('Carlsbad, CA')">Carlsbad</button>
+          <button type="button" class="city-pill" onclick="selectServiceCity('Escondido, CA')">Escondido</button>
+          <button type="button" class="city-pill" onclick="selectServiceCity('Encinitas, CA')">Encinitas</button>
+          <button type="button" class="city-pill" onclick="selectServiceCity('Vista, CA')">Vista</button>
+          <button type="button" class="city-pill" onclick="selectServiceCity('Del Mar, CA')">Del Mar</button>
+          <button type="button" class="city-pill" onclick="selectServiceCity('La Jolla, CA')">La Jolla</button>
+          <button type="button" class="city-pill" onclick="selectServiceCity('Chula Vista, CA')">Chula Vista</button>
+          <button type="button" class="city-pill" onclick="selectServiceCity('El Cajon, CA')">El Cajon</button>
+          <button type="button" class="city-pill" onclick="selectServiceCity('La Mesa, CA')">La Mesa</button>
+          <button type="button" class="city-pill" onclick="selectServiceCity('Poway, CA')">Poway</button>
+          <button type="button" class="city-pill" onclick="selectServiceCity('Rancho Bernardo, CA')">Rancho Bernardo</button>
+          <button type="button" class="city-pill" onclick="selectServiceCity('Coronado, CA')">Coronado</button>
+          <button type="button" class="city-pill" onclick="selectServiceCity('National City, CA')">National City</button>
         </div>
       </div>
 
@@ -522,24 +546,24 @@
           </div>
         </div>
         <div class="city-pills-wrap">
-          <button type="button" class="city-pill" onclick="selectServiceCity('Los Angeles, CA')">📍 Los Angeles</button>
-          <button type="button" class="city-pill" onclick="selectServiceCity('Irvine, CA')">📍 Irvine</button>
-          <button type="button" class="city-pill" onclick="selectServiceCity('Long Beach, CA')">📍 Long Beach</button>
-          <button type="button" class="city-pill" onclick="selectServiceCity('Anaheim, CA')">📍 Anaheim</button>
-          <button type="button" class="city-pill" onclick="selectServiceCity('Santa Ana, CA')">📍 Santa Ana</button>
-          <button type="button" class="city-pill" onclick="selectServiceCity('Huntington Beach, CA')">📍 Huntington Beach</button>
-          <button type="button" class="city-pill" onclick="selectServiceCity('Newport Beach, CA')">📍 Newport Beach</button>
-          <button type="button" class="city-pill" onclick="selectServiceCity('Santa Monica, CA')">📍 Santa Monica</button>
-          <button type="button" class="city-pill" onclick="selectServiceCity('Pasadena, CA')">📍 Pasadena</button>
-          <button type="button" class="city-pill" onclick="selectServiceCity('Burbank, CA')">📍 Burbank</button>
-          <button type="button" class="city-pill" onclick="selectServiceCity('Temecula, CA')">📍 Temecula</button>
-          <button type="button" class="city-pill" onclick="selectServiceCity('Riverside, CA')">📍 Riverside</button>
-          <button type="button" class="city-pill" onclick="selectServiceCity('Murrieta, CA')">📍 Murrieta</button>
-          <button type="button" class="city-pill" onclick="selectServiceCity('Corona, CA')">📍 Corona</button>
-          <button type="button" class="city-pill" onclick="selectServiceCity('Ontario, CA')">📍 Ontario</button>
-          <button type="button" class="city-pill" onclick="selectServiceCity('San Bernardino, CA')">📍 San Bernardino</button>
-          <button type="button" class="city-pill" onclick="selectServiceCity('Moreno Valley, CA')">📍 Moreno Valley</button>
-          <button type="button" class="city-pill" onclick="selectServiceCity('Palm Springs, CA')">📍 Palm Springs</button>
+          <button type="button" class="city-pill" onclick="selectServiceCity('Los Angeles, CA')">Los Angeles</button>
+          <button type="button" class="city-pill" onclick="selectServiceCity('Irvine, CA')">Irvine</button>
+          <button type="button" class="city-pill" onclick="selectServiceCity('Long Beach, CA')">Long Beach</button>
+          <button type="button" class="city-pill" onclick="selectServiceCity('Anaheim, CA')">Anaheim</button>
+          <button type="button" class="city-pill" onclick="selectServiceCity('Santa Ana, CA')">Santa Ana</button>
+          <button type="button" class="city-pill" onclick="selectServiceCity('Huntington Beach, CA')">Huntington Beach</button>
+          <button type="button" class="city-pill" onclick="selectServiceCity('Newport Beach, CA')">Newport Beach</button>
+          <button type="button" class="city-pill" onclick="selectServiceCity('Santa Monica, CA')">Santa Monica</button>
+          <button type="button" class="city-pill" onclick="selectServiceCity('Pasadena, CA')">Pasadena</button>
+          <button type="button" class="city-pill" onclick="selectServiceCity('Burbank, CA')">Burbank</button>
+          <button type="button" class="city-pill" onclick="selectServiceCity('Temecula, CA')">Temecula</button>
+          <button type="button" class="city-pill" onclick="selectServiceCity('Riverside, CA')">Riverside</button>
+          <button type="button" class="city-pill" onclick="selectServiceCity('Murrieta, CA')">Murrieta</button>
+          <button type="button" class="city-pill" onclick="selectServiceCity('Corona, CA')">Corona</button>
+          <button type="button" class="city-pill" onclick="selectServiceCity('Ontario, CA')">Ontario</button>
+          <button type="button" class="city-pill" onclick="selectServiceCity('San Bernardino, CA')">San Bernardino</button>
+          <button type="button" class="city-pill" onclick="selectServiceCity('Moreno Valley, CA')">Moreno Valley</button>
+          <button type="button" class="city-pill" onclick="selectServiceCity('Palm Springs, CA')">Palm Springs</button>
         </div>
       </div>
 
@@ -551,22 +575,22 @@
           </div>
         </div>
         <div class="city-pills-wrap">
-          <button type="button" class="city-pill" onclick="selectServiceCity('San Francisco, CA')">📍 San Francisco</button>
-          <button type="button" class="city-pill" onclick="selectServiceCity('San Jose, CA')">📍 San Jose</button>
-          <button type="button" class="city-pill" onclick="selectServiceCity('Oakland, CA')">📍 Oakland</button>
-          <button type="button" class="city-pill" onclick="selectServiceCity('Fremont, CA')">📍 Fremont</button>
-          <button type="button" class="city-pill" onclick="selectServiceCity('Berkeley, CA')">📍 Berkeley</button>
-          <button type="button" class="city-pill" onclick="selectServiceCity('Palo Alto, CA')">📍 Palo Alto</button>
-          <button type="button" class="city-pill" onclick="selectServiceCity('Santa Clara, CA')">📍 Santa Clara</button>
-          <button type="button" class="city-pill" onclick="selectServiceCity('Walnut Creek, CA')">📍 Walnut Creek</button>
-          <button type="button" class="city-pill" onclick="selectServiceCity('Santa Rosa, CA')">📍 Santa Rosa</button>
-          <button type="button" class="city-pill" onclick="selectServiceCity('Sacramento, CA')">📍 Sacramento</button>
-          <button type="button" class="city-pill" onclick="selectServiceCity('Roseville, CA')">📍 Roseville</button>
-          <button type="button" class="city-pill" onclick="selectServiceCity('Elk Grove, CA')">📍 Elk Grove</button>
-          <button type="button" class="city-pill" onclick="selectServiceCity('Fresno, CA')">📍 Fresno</button>
-          <button type="button" class="city-pill" onclick="selectServiceCity('Bakersfield, CA')">📍 Bakersfield</button>
-          <button type="button" class="city-pill" onclick="selectServiceCity('Stockton, CA')">📍 Stockton</button>
-          <button type="button" class="city-pill" onclick="selectServiceCity('Modesto, CA')">📍 Modesto</button>
+          <button type="button" class="city-pill" onclick="selectServiceCity('San Francisco, CA')">San Francisco</button>
+          <button type="button" class="city-pill" onclick="selectServiceCity('San Jose, CA')">San Jose</button>
+          <button type="button" class="city-pill" onclick="selectServiceCity('Oakland, CA')">Oakland</button>
+          <button type="button" class="city-pill" onclick="selectServiceCity('Fremont, CA')">Fremont</button>
+          <button type="button" class="city-pill" onclick="selectServiceCity('Berkeley, CA')">Berkeley</button>
+          <button type="button" class="city-pill" onclick="selectServiceCity('Palo Alto, CA')">Palo Alto</button>
+          <button type="button" class="city-pill" onclick="selectServiceCity('Santa Clara, CA')">Santa Clara</button>
+          <button type="button" class="city-pill" onclick="selectServiceCity('Walnut Creek, CA')">Walnut Creek</button>
+          <button type="button" class="city-pill" onclick="selectServiceCity('Santa Rosa, CA')">Santa Rosa</button>
+          <button type="button" class="city-pill" onclick="selectServiceCity('Sacramento, CA')">Sacramento</button>
+          <button type="button" class="city-pill" onclick="selectServiceCity('Roseville, CA')">Roseville</button>
+          <button type="button" class="city-pill" onclick="selectServiceCity('Elk Grove, CA')">Elk Grove</button>
+          <button type="button" class="city-pill" onclick="selectServiceCity('Fresno, CA')">Fresno</button>
+          <button type="button" class="city-pill" onclick="selectServiceCity('Bakersfield, CA')">Bakersfield</button>
+          <button type="button" class="city-pill" onclick="selectServiceCity('Stockton, CA')">Stockton</button>
+          <button type="button" class="city-pill" onclick="selectServiceCity('Modesto, CA')">Modesto</button>
         </div>
       </div>
 
@@ -578,18 +602,18 @@
           </div>
         </div>
         <div class="city-pills-wrap">
-          <button type="button" class="city-pill" onclick="selectServiceCity('Las Vegas, NV')">📍 Las Vegas</button>
-          <button type="button" class="city-pill" onclick="selectServiceCity('Henderson, NV')">📍 Henderson</button>
-          <button type="button" class="city-pill" onclick="selectServiceCity('North Las Vegas, NV')">📍 North Las Vegas</button>
-          <button type="button" class="city-pill" onclick="selectServiceCity('Summerlin, NV')">📍 Summerlin</button>
-          <button type="button" class="city-pill" onclick="selectServiceCity('Paradise, NV')">📍 Paradise</button>
-          <button type="button" class="city-pill" onclick="selectServiceCity('Spring Valley, NV')">📍 Spring Valley</button>
-          <button type="button" class="city-pill" onclick="selectServiceCity('Enterprise, NV')">📍 Enterprise</button>
-          <button type="button" class="city-pill" onclick="selectServiceCity('Boulder City, NV')">📍 Boulder City</button>
-          <button type="button" class="city-pill" onclick="selectServiceCity('Reno, NV')">📍 Reno</button>
-          <button type="button" class="city-pill" onclick="selectServiceCity('Sparks, NV')">📍 Sparks</button>
-          <button type="button" class="city-pill" onclick="selectServiceCity('Carson City, NV')">📍 Carson City</button>
-          <button type="button" class="city-pill" onclick="selectServiceCity('Incline Village, NV')">📍 Lake Tahoe / Incline Village</button>
+          <button type="button" class="city-pill" onclick="selectServiceCity('Las Vegas, NV')">Las Vegas</button>
+          <button type="button" class="city-pill" onclick="selectServiceCity('Henderson, NV')">Henderson</button>
+          <button type="button" class="city-pill" onclick="selectServiceCity('North Las Vegas, NV')">North Las Vegas</button>
+          <button type="button" class="city-pill" onclick="selectServiceCity('Summerlin, NV')">Summerlin</button>
+          <button type="button" class="city-pill" onclick="selectServiceCity('Paradise, NV')">Paradise</button>
+          <button type="button" class="city-pill" onclick="selectServiceCity('Spring Valley, NV')">Spring Valley</button>
+          <button type="button" class="city-pill" onclick="selectServiceCity('Enterprise, NV')">Enterprise</button>
+          <button type="button" class="city-pill" onclick="selectServiceCity('Boulder City, NV')">Boulder City</button>
+          <button type="button" class="city-pill" onclick="selectServiceCity('Reno, NV')">Reno</button>
+          <button type="button" class="city-pill" onclick="selectServiceCity('Sparks, NV')">Sparks</button>
+          <button type="button" class="city-pill" onclick="selectServiceCity('Carson City, NV')">Carson City</button>
+          <button type="button" class="city-pill" onclick="selectServiceCity('Incline Village, NV')">Lake Tahoe / Incline Village</button>
         </div>
       </div>
     </div>
@@ -604,12 +628,13 @@
       <div class="footer-nav">
         <a href="#calculator">Instant Quote</a>
         <a href="#services">Same-Day &amp; Junk</a>
+        <a href="#reviews">Google Reviews</a>
         <a href="#areas">Service Areas</a>
       </div>
     </div>
   </footer>
 
-  <script src="app.js?v=4"></script>
+  <script src="app.js?v=5"></script>
   <script>
     function selectServiceCity(cityLabel) {
       const originInput = document.getElementById('originAddress');

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact QUDRA 24/7 | Moving, Cleaning &amp; Junk Removal Dispatch (CA &amp; NV)</title>
+  <meta name="description" content="Contact QUDRA 24 hours a day, 7 days a week for local &amp; interstate moving, residential &amp; move-out cleaning, and junk removal/hauling across California &amp; Nevada." />
+  <meta name="keywords" content="contact QUDRA, 24 hour movers, 24/7 moving company, move out cleaning service, junk removal near me, emergency movers California, Nevada movers" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://hirequdra.com/contact" />
+
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-zoomed.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=7" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <img src="/logo.png" alt="QUDRA Logo" class="brand-logo" onerror="this.remove()" />
+          <svg class="brand-svg" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="10" fill="#064E3B"/>
+            <path d="M20 9C13.9249 9 9 13.9249 9 20C9 26.0751 13.9249 31 20 31C22.45 31 24.7131 30.2001 26.5432 28.8467L29.5 31.8L32.2 29.1L29.2105 26.1105C30.3474 24.3554 31 22.2564 31 20C31 13.9249 26.0751 9 20 9ZM20 26.8C16.2445 26.8 13.2 23.7555 13.2 20C13.2 16.2445 16.2445 13.2 20 13.2C23.7555 13.2 26.8 16.2445 26.8 20C26.8 21.318 26.425 22.5487 25.7759 23.5913L23.4 21.2L20.7 23.9L23.0956 26.2956C22.1422 26.6223 21.0938 26.8 20 26.8Z" fill="#FFFFFF"/>
+            <circle cx="29.5" cy="10.5" r="3" fill="#F59E0B"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title" id="brandName">QUDRA</span>
+          <span class="brand-tag" id="brandTagline">24/7 MOVING, CLEANING &amp; JUNK REMOVAL</span>
+        </div>
+      </a>
+
+      <nav class="nav-menu">
+        <a href="/#calculator">Instant Quote</a>
+        <a href="/#rates">Rates</a>
+        <a href="/#services">Services</a>
+        <a href="/#reviews">Reviews</a>
+        <a href="/#areas">Areas</a>
+      </nav>
+
+      <div class="header-cta">
+        <a href="tel:8005550199" class="phone-link" id="topPhoneLink">(800) 555-0199</a>
+        <a href="/#calculator" class="btn btn-emerald btn-sm">Get Quote</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="contact-hero">
+    <div class="container">
+      <div class="promo-pill">
+        <span class="dot"></span> OPEN 24 HOURS A DAY • MOVING, CLEANING &amp; JUNK REMOVAL
+      </div>
+      <h1>24/7 Dispatch &amp; Customer Support</h1>
+      <p>Need urgent moving, move-out cleaning, or junk removal at any hour? Check your city or ZIP on the left or send our 24-hour dispatch team a direct message.</p>
+    </div>
+  </section>
+
+  <section class="contact-main">
+    <div class="container contact-split">
+      <!-- Left Column: Info Cards + Interactive City/State/ZIP Checker -->
+      <div class="contact-cards-col">
+        <div class="info-card">
+          <div class="info-icon">📞</div>
+          <div>
+            <span class="info-label">24/7 DISPATCH PHONE</span>
+            <a href="tel:8005550199" class="info-value" id="contactPhoneLink">(800) 555-0199</a>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-icon">✉️</div>
+          <div>
+            <span class="info-label">EMAIL</span>
+            <a href="mailto:dispatch@hirequdra.com" class="info-value" id="contactEmailLink">dispatch@hirequdra.com</a>
+          </div>
+        </div>
+
+        <div class="info-card location-checker-card">
+          <div class="info-icon">📍</div>
+          <div style="width:100%;">
+            <span class="info-label">CHECK YOUR SERVICE LOCATION</span>
+            <p class="info-sub">Enter your city, state, or ZIP code to verify 24/7 crew dispatch:</p>
+            <div class="area-check-row">
+              <input type="text" id="areaCheckInput" placeholder="e.g. San Marcos, CA or 92069" />
+              <button type="button" class="btn btn-emerald btn-sm" onclick="checkServiceArea()">Check</button>
+            </div>
+            <div id="areaCheckResult" class="area-check-result hidden"></div>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-icon">🕒</div>
+          <div>
+            <span class="info-label">HOURS OF OPERATION</span>
+            <strong class="info-value">Open 24 Hours / 7 Days a Week</strong>
+            <span class="info-sub">Day &amp; Night Moving, Cleaning &amp; Hauling Dispatch</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Dark Message Form -->
+      <div class="contact-form-panel">
+        <h2>SEND US A MESSAGE</h2>
+        <p class="form-panel-sub">Select your reason for contact and tell us about your moving, cleaning, or junk removal needs.</p>
+
+        <form id="contactForm" autocomplete="off">
+          <div class="c-grid-2">
+            <div class="c-field">
+              <label for="cFullName">FULL NAME *</label>
+              <input type="text" id="cFullName" placeholder="Your full name" required />
+            </div>
+            <div class="c-field">
+              <label for="cPhone">PHONE NUMBER *</label>
+              <input type="tel" id="cPhone" placeholder="(555) 234-5678" required />
+            </div>
+          </div>
+
+          <div class="c-grid-2" style="margin-top:14px;">
+            <div class="c-field">
+              <label for="cEmail">EMAIL ADDRESS</label>
+              <input type="email" id="cEmail" placeholder="you@email.com" />
+            </div>
+            <div class="c-field">
+              <label for="cLocation">YOUR CITY, STATE OR ZIP *</label>
+              <input type="text" id="cLocation" placeholder="e.g. San Diego, CA 92101" required />
+            </div>
+          </div>
+
+          <div class="c-grid-2" style="margin-top:14px;">
+            <div class="c-field">
+              <label for="cServiceCategory">REASON FOR CONTACT (SERVICE) *</label>
+              <select id="cServiceCategory" onchange="updateServiceDetails()" required>
+                <option value="">Select reason / service...</option>
+                <option value="Moving Services">Moving Services (Local / Long-Distance)</option>
+                <option value="Cleaning Services">Cleaning Services (Move-In/Out &amp; Deep Clean)</option>
+                <option value="Junk Removal & Hauling">Junk Removal &amp; Hauling</option>
+                <option value="Combined Moving + Cleaning + Junk">Bundle: Moving + Cleaning + Junk Removal</option>
+                <option value="24/7 Emergency / Same-Day Dispatch">24/7 Urgent / Same-Day Dispatch</option>
+                <option value="General Support / Quote Question">General Support / Existing Quote</option>
+              </select>
+            </div>
+            <div class="c-field">
+              <label for="cServiceDetail">SPECIFIC SERVICE NEEDED</label>
+              <select id="cServiceDetail">
+                <option value="Standard / Full Service">Select specific option...</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="c-grid-2" style="margin-top:14px;">
+            <div class="c-field">
+              <label for="cDate">PREFERRED DATE</label>
+              <input type="date" id="cDate" />
+            </div>
+            <div class="c-field">
+              <label for="cTime">PREFERRED TIME (24/7 AVAILABLE)</label>
+              <select id="cTime">
+                <option value="ASAP / Immediate 24-Hour Dispatch">ASAP / Immediate 24-Hour Dispatch</option>
+                <option value="Early Morning (12:00 AM – 6:00 AM)">Overnight / Early AM (12:00 AM – 6:00 AM)</option>
+                <option value="Morning (6:00 AM – 12:00 PM)" selected>Morning (6:00 AM – 12:00 PM)</option>
+                <option value="Afternoon (12:00 PM – 6:00 PM)">Afternoon (12:00 PM – 6:00 PM)</option>
+                <option value="Evening / Night (6:00 PM – 12:00 AM)">Evening / Night (6:00 PM – 12:00 AM)</option>
+              </select>
+            </div>
+          </div>
+
+          <label class="c-check-row">
+            <input type="checkbox" id="cTruckNeeded" />
+            <span>TRUCK NEEDED (20FT &amp; 26FT MOVING &amp; HAULING TRUCKS AVAILABLE 24/7)</span>
+          </label>
+
+          <div class="c-field" style="margin-top:14px;">
+            <label for="cMessage">MESSAGE &amp; JOB DETAILS *</label>
+            <textarea id="cMessage" rows="4" placeholder="Tell us about your move, cleaning square footage, or junk removal items..." required></textarea>
+          </div>
+
+          <div id="contactError" class="error-box hidden"></div>
+          <div id="contactSuccess" class="contact-success-box hidden"></div>
+
+          <button type="submit" class="btn btn-gold btn-lg" style="width:100%; margin-top:18px;">SEND MESSAGE</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-flex">
+      <div>
+        <strong id="footerBrand">QUDRA 24/7 MOVING, CLEANING &amp; JUNK REMOVAL</strong>
+        <p>Open 24 Hours • Local &amp; Interstate Moving, Cleaning Services &amp; Hauling Across CA &amp; NV</p>
+      </div>
+      <div class="footer-nav">
+        <a href="/#calculator">Instant Quote</a>
+        <a href="/#services">Services</a>
+        <a href="/#reviews">Google Reviews</a>
+        <a href="/#areas">Service Areas</a>
+        <a href="/contact">Contact Us</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const SERVICE_OPTIONS = {
+      'Moving Services': [
+        'Full-Service Moving (Truck + Crew)',
+        'Labor-Only Loading / Unloading',
+        'Apartment / Condo Move',
+        'Single-Family Home Move',
+        'Commercial / Office Relocation',
+        'CA <-> NV Interstate Move'
+      ],
+      'Cleaning Services': [
+        'Move-Out / Move-In Deep Cleaning',
+        'Residential House / Apartment Cleaning',
+        'Post-Renovation / Construction Cleanup',
+        'Commercial / Office Janitorial Clean',
+        'Garage / Estate Sweep & Sanitize'
+      ],
+      'Junk Removal & Hauling': [
+        'Full Truckload Junk Hauling',
+        'Furniture & Mattress Removal',
+        'Appliance & E-Waste Haul-Away',
+        'Garage / Storage Unit Cleanout',
+        'Yard Debris & Construction Scrap'
+      ],
+      'Combined Moving + Cleaning + Junk': [
+        'Move + Move-Out Deep Clean Bundle',
+        'Move + Junk Haul-Away Bundle',
+        'Complete Turnkey Move, Clean & Haul'
+      ],
+      '24/7 Emergency / Same-Day Dispatch': [
+        'Same-Day Urgent Move',
+        'Overnight / After-Hours Move or Clean',
+        'Emergency Eviction / Lease-End Cleanout'
+      ],
+      'General Support / Quote Question': [
+        'Modify an Existing Quote',
+        'Custom Multi-Stop Estimate',
+        'Billing / Insurance Inquiry'
+      ]
+    };
+
+    function updateServiceDetails() {
+      const cat = document.getElementById('cServiceCategory').value;
+      const detailSelect = document.getElementById('cServiceDetail');
+      const items = SERVICE_OPTIONS[cat] || ['Standard / Full Service'];
+      detailSelect.innerHTML = items.map(item => `<option value="${item}">${item}</option>`).join('');
+    }
+
+    async function checkServiceArea() {
+      const input = document.getElementById('areaCheckInput');
+      const resultBox = document.getElementById('areaCheckResult');
+      const loc = (input.value || '').trim();
+      if (!loc) return;
+
+      resultBox.textContent = 'Checking 24/7 dispatch coverage...';
+      resultBox.classList.remove('hidden');
+
+      try {
+        const res = await fetch('/api/check-area', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ location: loc })
+        });
+        const data = await res.json();
+        resultBox.textContent = data.message || data.error || 'Coverage verified.';
+        const formLoc = document.getElementById('cLocation');
+        if (formLoc && !formLoc.value) formLoc.value = loc;
+      } catch (_) {
+        resultBox.textContent = '24/7 dispatch available across California & Nevada.';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      const dateInput = document.getElementById('cDate');
+      if (dateInput && !dateInput.value) {
+        dateInput.value = new Date().toISOString().split('T')[0];
+      }
+
+      try {
+        const res = await fetch('/api/config');
+        if (res.ok) {
+          const cfg = await res.json();
+          const topPhone = document.getElementById('topPhoneLink');
+          const cardPhone = document.getElementById('contactPhoneLink');
+          const cardEmail = document.getElementById('contactEmailLink');
+          const brandName = document.getElementById('brandName');
+          const brandTagline = document.getElementById('brandTagline');
+
+          if (brandName && cfg.companyName) brandName.textContent = cfg.companyName;
+          if (brandTagline && cfg.companyTagline) brandTagline.textContent = cfg.companyTagline;
+          if (topPhone && cfg.companyPhone) {
+            topPhone.textContent = cfg.companyPhone;
+            topPhone.href = cfg.companyPhoneHref;
+          }
+          if (cardPhone && cfg.companyPhone) {
+            cardPhone.textContent = cfg.companyPhone;
+            cardPhone.href = cfg.companyPhoneHref;
+          }
+          if (cardEmail && cfg.companyEmail) {
+            cardEmail.textContent = cfg.companyEmail;
+            cardEmail.href = `mailto:${cfg.companyEmail}`;
+          }
+        }
+      } catch (_) {}
+
+      const form = document.getElementById('contactForm');
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const errBox = document.getElementById('contactError');
+        const okBox = document.getElementById('contactSuccess');
+        errBox.classList.add('hidden');
+        okBox.classList.add('hidden');
+
+        const payload = {
+          fullName: document.getElementById('cFullName').value,
+          phone: document.getElementById('cPhone').value,
+          email: document.getElementById('cEmail').value,
+          location: document.getElementById('cLocation').value,
+          serviceCategory: document.getElementById('cServiceCategory').value,
+          serviceDetail: document.getElementById('cServiceDetail').value,
+          preferredDate: document.getElementById('cDate').value,
+          preferredTime: document.getElementById('cTime').value,
+          truckNeeded: document.getElementById('cTruckNeeded').checked,
+          message: document.getElementById('cMessage').value
+        };
+
+        try {
+          const res = await fetch('/api/contact', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            errBox.textContent = data.error || 'Please complete all required fields.';
+            errBox.classList.remove('hidden');
+            return;
+          }
+          okBox.textContent = `Message received (Ref: ${data.inquiry.id}). Our 24/7 dispatch team will reach out shortly!`;
+          okBox.classList.remove('hidden');
+          form.reset();
+        } catch (_) {
+          errBox.textContent = 'Network error sending message. Please call our 24/7 dispatch line.';
+          errBox.classList.remove('hidden');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

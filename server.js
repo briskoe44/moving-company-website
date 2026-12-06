@@ -37,13 +37,68 @@ function writeBookings(bookings) {
   fs.writeFileSync(BOOKINGS_FILE, JSON.stringify(bookings, null, 2));
 }
 
-// Public config
+// Public config (set COMPANY_PHONE, COMPANY_EMAIL, etc. in Railway Variables)
 app.get('/api/config', (req, res) => {
+  const companyPhone = (process.env.COMPANY_PHONE || '').trim() || '(800) 555-0199';
+  const digits = companyPhone.replace(/\D/g, '');
   res.json({
-    companyName: process.env.COMPANY_NAME || 'QUDRA',
-    companyTagline: process.env.COMPANY_TAGLINE || 'MOVING, SAME-DAY & JUNK REMOVAL',
-    companyPhone: process.env.COMPANY_PHONE || '(800) 555-0199',
-    companyEmail: process.env.COMPANY_EMAIL || 'dispatch@qudra.example.com'
+    companyName: (process.env.COMPANY_NAME || '').trim() || 'QUDRA',
+    companyTagline: (process.env.COMPANY_TAGLINE || '').trim() || 'MOVING, SAME-DAY & JUNK REMOVAL',
+    companyPhone,
+    companyPhoneHref: digits ? `tel:${digits}` : 'tel:8005550199',
+    companyEmail: (process.env.COMPANY_EMAIL || '').trim() || 'dispatch@qudra.example.com',
+    googleReviewUrl: (process.env.GOOGLE_REVIEW_URL || '').trim() || 'https://search.google.com/local/writereview'
+  });
+});
+
+// Live Google Reviews endpoint (uses Places API if GOOGLE_PLACES_API_KEY + GOOGLE_PLACE_ID are set)
+let cachedReviews = { ts: 0, data: null };
+
+app.get('/api/reviews', async (req, res) => {
+  const apiKey = (process.env.GOOGLE_PLACES_API_KEY || '').trim();
+  const placeId = (process.env.GOOGLE_PLACE_ID || '').trim();
+  const reviewUrl = (process.env.GOOGLE_REVIEW_URL || '').trim() || 'https://search.google.com/local/writereview';
+
+  if (cachedReviews.data && Date.now() - cachedReviews.ts < 1000 * 60 * 30) {
+    return res.json(cachedReviews.data);
+  }
+
+  if (apiKey && placeId) {
+    try {
+      const url = `https://maps.googleapis.com/maps/api/place/details/json?place_id=${encodeURIComponent(placeId)}&fields=name,rating,user_ratings_total,reviews,url&key=${encodeURIComponent(apiKey)}`;
+      const r = await fetch(url);
+      if (r.ok) {
+        const json = await r.json();
+        if (json.result) {
+          const payload = {
+            live: true,
+            placeName: json.result.name || 'QUDRA',
+            rating: json.result.rating ?? null,
+            totalReviews: json.result.user_ratings_total ?? 0,
+            reviewUrl: json.result.url || reviewUrl,
+            reviews: Array.isArray(json.result.reviews)
+              ? json.result.reviews.slice(0, 6).map((rev) => ({
+                  author: rev.author_name || 'Verified Customer',
+                  rating: rev.rating || 5,
+                  relativeTime: rev.relative_time_description || '',
+                  text: rev.text || ''
+                }))
+              : []
+          };
+          cachedReviews = { ts: Date.now(), data: payload };
+          return res.json(payload);
+        }
+      }
+    } catch (_) {}
+  }
+
+  res.json({
+    live: false,
+    placeName: (process.env.COMPANY_NAME || '').trim() || 'QUDRA',
+    rating: null,
+    totalReviews: 0,
+    reviewUrl,
+    reviews: []
   });
 });
 
@@ -294,6 +349,7 @@ app.post('/api/bookings', (req, res) => {
       timeWindow: data.timeWindow || 'Morning (8:00 AM - 10:00 AM)',
       originAddress: data.originAddress.trim(),
       destinationAddress: data.destinationAddress.trim(),
+      approximateAddress: Boolean(data.approximateAddress),
       truckNeeded: quote.truckIncluded ? 'Truck + Crew' : 'Labor Only',
       crewSize: quote.crew,
       hours: quote.billedHours,

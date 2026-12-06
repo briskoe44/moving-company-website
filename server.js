@@ -8,50 +8,170 @@ const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
 
-// Clean /admin URL routing (redirect /admin.html -> /admin)
-app.get('/admin.html', (req, res) => {
-  res.redirect(301, '/admin');
-});
-
+// Clean URL routing (/admin and /contact)
+app.get('/admin.html', (req, res) => res.redirect(301, '/admin'));
 app.get('/admin', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'admin.html'));
 });
 
+app.get('/contact.html', (req, res) => res.redirect(301, '/contact'));
+app.get('/contact', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'contact.html'));
+});
+
 app.use(express.static(path.join(__dirname, 'public')));
 
-const DATA_DIR = path.join(__dirname, 'data');
+// Persistent storage directory (supports Railway Volume via RAILWAY_VOLUME_MOUNT_PATH or DATA_DIR)
+const DATA_DIR = process.env.DATA_DIR || process.env.RAILWAY_VOLUME_MOUNT_PATH || path.join(__dirname, 'data');
 const BOOKINGS_FILE = path.join(DATA_DIR, 'bookings.json');
+const INQUIRIES_FILE = path.join(DATA_DIR, 'inquiries.json');
 
 if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
 if (!fs.existsSync(BOOKINGS_FILE)) fs.writeFileSync(BOOKINGS_FILE, JSON.stringify([], null, 2));
+if (!fs.existsSync(INQUIRIES_FILE)) fs.writeFileSync(INQUIRIES_FILE, JSON.stringify([], null, 2));
+
+let bookingsCache = null;
+let inquiriesCache = null;
 
 function readBookings() {
+  if (Array.isArray(bookingsCache)) return bookingsCache;
   try {
-    return JSON.parse(fs.readFileSync(BOOKINGS_FILE, 'utf8'));
+    const parsed = JSON.parse(fs.readFileSync(BOOKINGS_FILE, 'utf8'));
+    bookingsCache = Array.isArray(parsed) ? parsed : [];
+    return bookingsCache;
   } catch (err) {
-    return [];
+    bookingsCache = [];
+    return bookingsCache;
   }
 }
 
 function writeBookings(bookings) {
-  fs.writeFileSync(BOOKINGS_FILE, JSON.stringify(bookings, null, 2));
+  bookingsCache = bookings;
+  const tmpFile = `${BOOKINGS_FILE}.tmp`;
+  fs.writeFileSync(tmpFile, JSON.stringify(bookings, null, 2));
+  fs.renameSync(tmpFile, BOOKINGS_FILE);
 }
 
-// Public config (set COMPANY_PHONE, COMPANY_EMAIL, etc. in Railway Variables)
+function readInquiries() {
+  if (Array.isArray(inquiriesCache)) return inquiriesCache;
+  try {
+    const parsed = JSON.parse(fs.readFileSync(INQUIRIES_FILE, 'utf8'));
+    inquiriesCache = Array.isArray(parsed) ? parsed : [];
+    return inquiriesCache;
+  } catch (err) {
+    inquiriesCache = [];
+    return inquiriesCache;
+  }
+}
+
+function writeInquiries(inquiries) {
+  inquiriesCache = inquiries;
+  const tmpFile = `${INQUIRIES_FILE}.tmp`;
+  fs.writeFileSync(tmpFile, JSON.stringify(inquiries, null, 2));
+  fs.renameSync(tmpFile, INQUIRIES_FILE);
+}
+
+// Public config (reads Railway Variables directly)
 app.get('/api/config', (req, res) => {
   const companyPhone = (process.env.COMPANY_PHONE || '').trim() || '(800) 555-0199';
   const digits = companyPhone.replace(/\D/g, '');
   res.json({
     companyName: (process.env.COMPANY_NAME || '').trim() || 'QUDRA',
-    companyTagline: (process.env.COMPANY_TAGLINE || '').trim() || 'MOVING, SAME-DAY & JUNK REMOVAL',
+    companyTagline: (process.env.COMPANY_TAGLINE || '').trim() || '24/7 MOVING, CLEANING & JUNK REMOVAL',
     companyPhone,
     companyPhoneHref: digits ? `tel:${digits}` : 'tel:8005550199',
-    companyEmail: (process.env.COMPANY_EMAIL || '').trim() || 'dispatch@qudra.example.com',
+    companyEmail: (process.env.COMPANY_EMAIL || '').trim() || 'dispatch@hirequdra.com',
+    companyHours: 'Open 24 Hours / 7 Days a Week (Same-Day & Emergency Dispatch)',
     googleReviewUrl: (process.env.GOOGLE_REVIEW_URL || '').trim() || 'https://search.google.com/local/writereview'
   });
 });
 
-// Live Google Reviews endpoint (uses Places API if GOOGLE_PLACES_API_KEY + GOOGLE_PLACE_ID are set)
+// Service area checker for Contact page
+app.post('/api/check-area', async (req, res) => {
+  const query = String(req.body?.location || '').trim();
+  if (query.length < 2) {
+    return res.status(400).json({ error: 'Enter a city, state, or 5-digit ZIP code.' });
+  }
+
+  const normalized = query.toLowerCase();
+  const zipMatch = query.match(/\b(\d{5})\b/);
+  let detectedState = null;
+
+  if (/\b(ca|california)\b/i.test(normalized)) detectedState = 'CA';
+  if (/\b(nv|nevada)\b/i.test(normalized)) detectedState = 'NV';
+
+  if (!detectedState && zipMatch) {
+    const zipNum = Number(zipMatch[1]);
+    if (zipNum >= 90001 && zipNum <= 96162) detectedState = 'CA';
+    else if (zipNum >= 88901 && zipNum <= 89883) detectedState = 'NV';
+  }
+
+  if (!detectedState) {
+    try {
+      const geoUrl = `https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&q=${encodeURIComponent(query)}`;
+      const r = await fetch(geoUrl, { headers: { 'User-Agent': 'QudraMovingApp/3.3' } });
+      if (r.ok) {
+        const results = await r.json();
+        if (Array.isArray(results) && results.length > 0) {
+          const disp = (results[0].display_name || '').toLowerCase();
+          if (disp.includes('california')) detectedState = 'CA';
+          else if (disp.includes('nevada')) detectedState = 'NV';
+        }
+      }
+    } catch (_) {}
+  }
+
+  if (detectedState === 'CA' || detectedState === 'NV') {
+    const stateLabel = detectedState === 'CA' ? 'California' : 'Nevada';
+    return res.json({
+      covered: true,
+      state: stateLabel,
+      message: `Yes! Our 24/7 Moving, Cleaning & Junk Removal crews dispatch across ${stateLabel} (${query}).`
+    });
+  }
+
+  return res.json({
+    covered: true,
+    state: 'Custom Dispatch',
+    message: `We primarily dispatch statewide across California & Nevada and handle long-distance/custom routes for "${query}"—send a message below for 24/7 availability.`
+  });
+});
+
+// Contact form submissions (persisted to inquiries.json)
+app.post('/api/contact', (req, res) => {
+  try {
+    const data = req.body || {};
+    if (!data.fullName || !data.phone || !data.serviceCategory) {
+      return res.status(400).json({ error: 'Please provide your name, phone number, and reason for contact.' });
+    }
+
+    const inquiries = readInquiries();
+    const newInquiry = {
+      id: 'INQ-' + Date.now().toString().slice(-6),
+      createdAt: new Date().toISOString(),
+      fullName: String(data.fullName).trim(),
+      phone: String(data.phone).trim(),
+      email: String(data.email || '').trim(),
+      location: String(data.location || '').trim(),
+      serviceCategory: String(data.serviceCategory).trim(),
+      serviceDetail: String(data.serviceDetail || '').trim(),
+      preferredDate: String(data.preferredDate || '').trim(),
+      preferredTime: String(data.preferredTime || '24/7 ASAP / Flexible').trim(),
+      truckNeeded: Boolean(data.truckNeeded),
+      message: String(data.message || '').trim(),
+      status: 'New'
+    };
+
+    inquiries.unshift(newInquiry);
+    writeInquiries(inquiries);
+
+    res.status(201).json({ success: true, inquiry: newInquiry });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// Live Google Reviews endpoint
 let cachedReviews = { ts: 0, data: null };
 
 app.get('/api/reviews', async (req, res) => {
@@ -126,7 +246,7 @@ app.get('/api/autocomplete', async (req, res) => {
 
     const photonUrl = `https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=6&lang=en`;
     const response = await fetch(photonUrl, {
-      headers: { 'User-Agent': 'QudraMovingApp/3.2' }
+      headers: { 'User-Agent': 'QudraMovingApp/3.3' }
     });
     if (!response.ok) return res.json({ suggestions: [] });
 
@@ -168,7 +288,7 @@ app.get('/api/autocomplete', async (req, res) => {
 async function geocodeAddress(query) {
   const url = 'https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&q=' + encodeURIComponent(query);
   const response = await fetch(url, {
-    headers: { 'User-Agent': 'QudraMovingApp/3.2' }
+    headers: { 'User-Agent': 'QudraMovingApp/3.3' }
   });
   if (!response.ok) return null;
   const results = await response.json();
@@ -384,6 +504,10 @@ app.get('/api/admin/bookings', checkAdmin, (req, res) => {
   res.json(readBookings());
 });
 
+app.get('/api/admin/inquiries', checkAdmin, (req, res) => {
+  res.json(readInquiries());
+});
+
 app.patch('/api/admin/bookings/:id', checkAdmin, (req, res) => {
   const bookings = readBookings();
   const idx = bookings.findIndex(b => b.id === req.params.id);
@@ -403,10 +527,18 @@ app.delete('/api/admin/bookings/:id', checkAdmin, (req, res) => {
   res.json({ success: true });
 });
 
+app.delete('/api/admin/inquiries/:id', checkAdmin, (req, res) => {
+  const inquiries = readInquiries();
+  const filtered = inquiries.filter(i => i.id !== req.params.id);
+  if (filtered.length === inquiries.length) return res.status(404).json({ error: 'Inquiry not found' });
+  writeInquiries(filtered);
+  res.json({ success: true });
+});
+
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
 app.listen(PORT, () => {
-  console.log(`QUDRA Moving Platform running on port ${PORT}`);
+  console.log(`QUDRA 24/7 Moving, Cleaning & Junk Removal Platform running on port ${PORT} (Data Dir: ${DATA_DIR})`);
 });

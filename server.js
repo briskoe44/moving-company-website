@@ -50,11 +50,17 @@ function formatPhoneHref(phone) {
 function getReviewUrl() {
   const explicitUrl = (process.env.GOOGLE_REVIEW_URL || '').trim();
   if (explicitUrl) return explicitUrl;
+
   const placeId = (process.env.GOOGLE_PLACE_ID || '').trim();
   if (placeId) {
-    return `https://search.google.com/local/writereview?placeid=${encodeURIComponent(placeId)}`;
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+      process.env.COMPANY_NAME || 'QUDRA Integrated Services'
+    )}&query_place_id=${encodeURIComponent(placeId)}`;
   }
-  return 'https://search.google.com/local/writereview';
+
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+    process.env.COMPANY_NAME || 'QUDRA Integrated Services'
+  )}`;
 }
 
 // Public runtime config from Railway variables

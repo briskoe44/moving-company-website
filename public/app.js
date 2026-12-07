@@ -3,10 +3,16 @@ document.addEventListener('DOMContentLoaded', () => {
     step: 1,
     originCoords: null,
     destCoords: null,
-    miles: 10,
-    approxOrigin: false,
-    approxDest: false
+    miles: 10
   };
+
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
 
   // 1. Load live company variables (/api/config)
   async function loadRuntimeConfig() {
@@ -34,11 +40,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 2. Load Live Google Reviews (/api/reviews)
   async function loadGoogleReviews() {
-    const scoreEl = document.getElementById('liveRatingScore');
-    const countEl = document.getElementById('liveRatingCount');
-    const btnEl = document.getElementById('writeReviewBtn');
-    const gridEl = document.getElementById('reviewsGrid');
-    const subEl = document.getElementById('reviewsSubheading');
+    const scoreEl = document.getElementById('liveRatingScore') || document.querySelector('.rating-summary-box strong');
+    const countEl = document.getElementById('liveRatingCount') || document.querySelector('.rating-summary-box span');
+    const btnEl = document.getElementById('writeReviewBtn') || document.querySelector('.reviews-actions a');
+    const gridEl = document.getElementById('reviewsGrid') || document.querySelector('.reviews-grid');
+    const subEl = document.getElementById('reviewsSubheading') || document.querySelector('.reviews-header p');
 
     try {
       const res = await fetch('/api/reviews');
@@ -68,17 +74,14 @@ document.addEventListener('DOMContentLoaded', () => {
             .slice(0, 6)
             .map((r) => {
               const stars = '★'.repeat(Math.max(1, Math.min(5, Math.round(r.rating || 5))));
-              const safeAuthor = escapeHtml(r.author_name || 'Verified Customer');
-              const safeTime = escapeHtml(r.relative_time_description || 'Verified');
-              const safeText = escapeHtml(r.text || 'Fast, careful, and professional 24/7 service.');
               return `
                 <article class="review-card">
                   <div class="review-top">
                     <span class="review-stars">${stars}</span>
-                    <span class="review-time">${safeTime}</span>
+                    <span class="review-time">${escapeHtml(r.relative_time_description || 'Verified')}</span>
                   </div>
-                  <p class="review-text">"${safeText}"</p>
-                  <strong class="review-author">— ${safeAuthor}</strong>
+                  <p class="review-text">"${escapeHtml(r.text || 'Fast, careful, and professional 24/7 service.')}"</p>
+                  <strong class="review-author">— ${escapeHtml(r.author_name || 'Verified Customer')}</strong>
                 </article>
               `;
             })
@@ -87,38 +90,39 @@ document.addEventListener('DOMContentLoaded', () => {
           gridEl.innerHTML = `
             <div class="review-empty-card">
               <h3>Google Business Profile Connected (${escapeHtml(data.businessName || 'QUDRA')})</h3>
-              <p>Your Google Business Profile is live and connected! As soon as customers submit reviews using the button above, they will display automatically right here.</p>
+              <p>Your Google Business Profile is live and connected. Customer reviews submitted via "Leave a Google Review" will appear here automatically.</p>
             </div>
           `;
         }
-      } else if (subEl && data.reason) {
-        console.warn('Google Reviews diagnostic:', data.reason);
+      } else if (data.reason && gridEl) {
+        // Show exact Google API error so you can fix it immediately in Google Cloud
+        const existingBox = gridEl.querySelector('.review-empty-card p');
+        if (existingBox) {
+          existingBox.textContent = `Google API status: ${data.reason}`;
+        }
       }
     } catch (_) {}
   }
 
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
-  }
+  // 3. Approximate Location / Address Handler (Works regardless of button ID)
+  async function handleApproxClick(btn) {
+    const fieldWrap = btn.closest('.field') || btn.parentElement?.parentElement;
+    let input =
+      (btn.dataset.target && document.getElementById(btn.dataset.target)) ||
+      (fieldWrap && fieldWrap.querySelector('input[type="text"]'));
 
-  // 3. Approximate Location Button Handler (GPS + Server Reverse Geocode + IP Fallback)
-  async function fillApproximateLocation(target) {
-    const input = document.getElementById(target === 'origin' ? 'originInput' : 'destInput');
-    const btn = document.getElementById(target === 'origin' ? 'approxOriginBtn' : 'approxDestBtn');
+    if (!input) {
+      const isDest = /dest|drop/i.test(btn.id + ' ' + (btn.dataset.target || ''));
+      input = document.getElementById(isDest ? 'destInput' : 'originInput');
+    }
     if (!input) return;
 
-    const origBtnText = btn ? btn.textContent : 'Approximate Location';
-    if (btn) {
-      btn.disabled = true;
-      btn.textContent = 'Locating...';
-    }
-    input.placeholder = 'Detecting nearby street...';
+    const isOrigin = input.id === 'originInput';
+    btn.disabled = true;
+    btn.textContent = 'Detecting...';
+    input.placeholder = 'Finding nearby street...';
 
-    const finishWithCoords = async (lat, lon) => {
+    const applyLookup = async (lat, lon) => {
       try {
         const res = await fetch('/api/reverse-geocode', {
           method: 'POST',
@@ -128,58 +132,44 @@ document.addEventListener('DOMContentLoaded', () => {
         const data = await res.json();
         if (data.ok && data.address) {
           input.value = data.address;
-          if (target === 'origin') {
-            state.approxOrigin = true;
+          if (isOrigin) {
             state.originCoords = data.lat && data.lon ? { lat: data.lat, lon: data.lon } : null;
           } else {
-            state.approxDest = true;
             state.destCoords = data.lat && data.lon ? { lat: data.lat, lon: data.lon } : null;
           }
-          if (btn) btn.classList.add('active');
+          btn.classList.add('active');
+          btn.textContent = 'Approximate Location ✓';
           await refreshDistance();
         } else {
-          input.placeholder = data.error || 'Enter city, street, or ZIP...';
+          input.placeholder = 'Enter neighborhood, city, or ZIP...';
+          btn.textContent = 'Approximate Location';
         }
       } catch (_) {
-        input.placeholder = 'Enter city, street, or ZIP...';
+        input.placeholder = 'Enter neighborhood, city, or ZIP...';
+        btn.textContent = 'Approximate Location';
       } finally {
-        if (btn) {
-          btn.disabled = false;
-          btn.textContent = 'Approximate Location ✓';
-        }
+        btn.disabled = false;
       }
     };
 
     if ('geolocation' in navigator) {
       navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          finishWithCoords(pos.coords.latitude, pos.coords.longitude);
-        },
-        () => {
-          // Permission denied or GPS timeout -> fall back to server IP approximate location
-          finishWithCoords(null, null);
-        },
-        { enableHighAccuracy: false, timeout: 6500, maximumAge: 60000 }
+        (pos) => applyLookup(pos.coords.latitude, pos.coords.longitude),
+        () => applyLookup(null, null),
+        { enableHighAccuracy: false, timeout: 6000, maximumAge: 60000 }
       );
     } else {
-      finishWithCoords(null, null);
+      applyLookup(null, null);
     }
   }
 
-  const approxOriginBtn = document.getElementById('approxOriginBtn');
-  const approxDestBtn = document.getElementById('approxDestBtn');
-  if (approxOriginBtn) {
-    approxOriginBtn.addEventListener('click', (e) => {
+  // Attach to all .approx-btn buttons (and #approxOriginBtn / #approxDestBtn)
+  document.querySelectorAll('.approx-btn, #approxOriginBtn, #approxDestBtn').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
       e.preventDefault();
-      fillApproximateLocation('origin');
+      handleApproxClick(btn);
     });
-  }
-  if (approxDestBtn) {
-    approxDestBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      fillApproximateLocation('dest');
-    });
-  }
+  });
 
   // 4. Address Autocomplete Wiring
   function setupAutocomplete(inputId, listId, coordKey) {
@@ -207,10 +197,7 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
           }
           list.innerHTML = items
-            .map(
-              (item, idx) =>
-                `<li data-idx="${idx}">${escapeHtml(item.label)}</li>`
-            )
+            .map((item, idx) => `<li data-idx="${idx}">${escapeHtml(item.label)}</li>`)
             .join('');
           list.classList.remove('hidden');
 
@@ -325,8 +312,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   ['crewSelect', 'hoursInput', 'manualMiles', 'stairsSelect'].forEach((id) => {
     const el = document.getElementById(id);
-    if (el) el.addEventListener('input', updateLiveEstimate);
-    if (el) el.addEventListener('change', updateLiveEstimate);
+    if (el) {
+      el.addEventListener('input', updateLiveEstimate);
+      el.addEventListener('change', updateLiveEstimate);
+    }
   });
   document.querySelectorAll('.extra-chk, .supply-qty').forEach((el) => {
     el.addEventListener('change', updateLiveEstimate);

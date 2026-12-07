@@ -280,7 +280,20 @@ app.post('/api/quotes', (req, res) => {
   res.json({ ok: true, quote });
 });
 
-// Save Contact Dispatch Inquiry
+// Favicon route: serves public/favicon.ico if present, otherwise falls back to public/logo.jpg
+app.get('/favicon.ico', (req, res) => {
+  const icoPath = path.join(__dirname, 'public', 'favicon.ico');
+  const jpgPath = path.join(__dirname, 'public', 'logo.jpg');
+  if (fs.existsSync(icoPath)) {
+    return res.sendFile(icoPath);
+  }
+  if (fs.existsSync(jpgPath)) {
+    return res.type('image/jpeg').sendFile(jpgPath);
+  }
+  res.status(404).end();
+});
+
+// Save  Dispatch Inquiry
 app.post('/api/contact', (req, res) => {
   const body = req.body || {};
   if (!body.fullName || !body.phone || !body.message) {

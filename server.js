@@ -202,7 +202,7 @@ app.post('/api/distance', async (req, res) => {
   }
 });
 
-// Live Google Reviews (Supports Places API (New) AND Legacy Places Details)
+// Live Google Reviews via Places API (New)
 let cachedReviews = null;
 let cachedAt = 0;
 
@@ -231,12 +231,9 @@ app.get('/api/reviews', async (req, res) => {
     return res.json(cachedReviews);
   }
 
-  let lastError = '';
-
-  // 1) Try Places API (New) first
   try {
-    const newUrl = `https://places.googleapis.com/v1/places/${encodeURIComponent(placeId)}`;
-    const rNew = await fetch(newUrl, {
+    const url = `https://places.googleapis.com/v1/places/${encodeURIComponent(placeId)}`;
+    const response = await fetch(url, {
       headers: {
         'X-Goog-Api-Key': apiKey,
         'X-Goog-FieldMask': 'displayName,rating,userRatingCount,reviews,googleMapsUri'
@@ -244,74 +241,48 @@ app.get('/api/reviews', async (req, res) => {
       signal: AbortSignal.timeout(7000)
     });
 
-    if (rNew.ok) {
-      const data = await rNew.json();
-      const reviews = (data.reviews || []).map((rev) => ({
-        author_name: rev.authorAttribution?.displayName || 'Verified Customer',
-        rating: rev.rating || 5,
-        relative_time_description: rev.relativePublishTimeDescription || 'Recent',
-        text: rev.text?.text || rev.originalText?.text || ''
-      }));
-
-      const payload = {
-        live: true,
-        businessName: data.displayName?.text || process.env.COMPANY_NAME || 'QUDRA',
-        rating: data.rating ?? 5.0,
-        userRatingsTotal: data.userRatingCount ?? reviews.length,
-        reviews,
-        reviewUrl: process.env.GOOGLE_REVIEW_URL || data.googleMapsUri || reviewUrl
-      };
-      cachedReviews = payload;
-      cachedAt = Date.now();
-      return res.json(payload);
-    } else {
-      const errBody = await rNew.text();
-      lastError = `Places API (New) HTTP ${rNew.status}: ${errBody.slice(0, 180)}`;
+    if (!response.ok) {
+      const errText = await response.text();
+      return res.json({
+        live: false,
+        reason: `Places API (New) HTTP ${response.status}: ${errText.slice(0, 220)}`,
+        rating: null,
+        userRatingsTotal: 0,
+        reviews: [],
+        reviewUrl
+      });
     }
-  } catch (err) {
-    lastError = err.message;
-  }
 
-  // 2) Fallback to Legacy Places Details API
-  try {
-    const legacyUrl = `https://maps.googleapis.com/maps/api/place/details/json?place_id=${encodeURIComponent(placeId)}&fields=name,rating,user_ratings_total,reviews,url&key=${encodeURIComponent(apiKey)}`;
-    const rLeg = await fetch(legacyUrl, { signal: AbortSignal.timeout(7000) });
-    if (rLeg.ok) {
-      const json = await rLeg.json();
-      if (json.status === 'OK' && json.result) {
-        const reviews = (json.result.reviews || []).map((rev) => ({
-          author_name: rev.author_name || 'Verified Customer',
-          rating: rev.rating || 5,
-          relative_time_description: rev.relative_time_description || 'Recent',
-          text: rev.text || ''
-        }));
-        const payload = {
-          live: true,
-          businessName: json.result.name || process.env.COMPANY_NAME || 'QUDRA',
-          rating: json.result.rating ?? 5.0,
-          userRatingsTotal: json.result.user_ratings_total ?? reviews.length,
-          reviews,
-          reviewUrl: process.env.GOOGLE_REVIEW_URL || json.result.url || reviewUrl
-        };
-        cachedReviews = payload;
-        cachedAt = Date.now();
-        return res.json(payload);
-      } else {
-        lastError = `Legacy Places status: ${json.status} ${json.error_message || ''}`.trim();
-      }
-    }
-  } catch (err) {
-    lastError = err.message;
-  }
+    const data = await response.json();
+    const reviews = (data.reviews || []).map((rev) => ({
+      author_name: rev.authorAttribution?.displayName || 'Verified Customer',
+      rating: rev.rating || 5,
+      relative_time_description: rev.relativePublishTimeDescription || 'Recent',
+      text: rev.text?.text || rev.originalText?.text || ''
+    }));
 
-  res.json({
-    live: false,
-    reason: lastError || 'Unable to fetch Google Place details',
-    rating: null,
-    userRatingsTotal: 0,
-    reviews: [],
-    reviewUrl
-  });
+    const payload = {
+      live: true,
+      businessName: data.displayName?.text || process.env.COMPANY_NAME || 'QUDRA',
+      rating: data.rating ?? 5.0,
+      userRatingsTotal: data.userRatingCount ?? reviews.length,
+      reviews,
+      reviewUrl: process.env.GOOGLE_REVIEW_URL || data.googleMapsUri || reviewUrl
+    };
+
+    cachedReviews = payload;
+    cachedAt = Date.now();
+    return res.json(payload);
+  } catch (err) {
+    return res.json({
+      live: false,
+      reason: `Request failed: ${err.message}`,
+      rating: null,
+      userRatingsTotal: 0,
+      reviews: [],
+      reviewUrl
+    });
+  }
 });
 
 // Service Area Check

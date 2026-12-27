@@ -1,3 +1,4 @@
+require('dotenv').config();
 const express = require('express');
 const fs = require('fs');
 const path = require('path');
@@ -78,7 +79,15 @@ app.get('/api/config', (req, res) => {
     companyEmail,
     reviewUrl: getReviewUrl(),
     stripeEnabled: Boolean(process.env.STRIPE_PUBLISHABLE_KEY && process.env.STRIPE_SECRET_KEY),
-    stripePublishableKey: process.env.STRIPE_PUBLISHABLE_KEY || ''
+    stripePublishableKey: process.env.STRIPE_PUBLISHABLE_KEY || '',
+    dispatchBaseAddress: process.env.DISPATCH_BASE_ADDRESS || 'Los Angeles, CA',
+    travelBaseFee: Number(process.env.TRAVEL_BASE_FEE || 35),
+    includedDispatchMiles: Number(process.env.TRAVEL_INCLUDED_MILES || 25),
+    travelPerMile: Number(process.env.TRAVEL_PER_MILE || 1.25),
+    rates: {
+      truck: { 2: Number(process.env.RATE_TRUCK_2 || 115), 3: Number(process.env.RATE_TRUCK_3 || 159), 4: Number(process.env.RATE_TRUCK_4 || 205) },
+      labor: { 2: Number(process.env.RATE_LABOR_2 || 119), 3: Number(process.env.RATE_LABOR_3 || 159), 4: Number(process.env.RATE_LABOR_4 || 199) }
+    }
   });
 });
 
@@ -268,12 +277,23 @@ app.post('/api/quotes', (req, res) => {
     return res.status(400).json({ error: 'Full name and phone number are required.' });
   }
 
+  const isLaborOnly = String(body.serviceType || '') === 'labor-only';
+  const minimumHours = isLaborOnly ? 2 : 3;
+  const requestedHours = Number(body.estimatedBillableHours || body.selectedHours || 0);
+  if (!Number.isFinite(requestedHours) || requestedHours < minimumHours) {
+    return res.status(400).json({ error: `This booking type requires a ${minimumHours}-hour minimum.` });
+  }
+  if (!body.origin || !body.destination || !body.moveDate || !Number.isFinite(Number(body.travelFee))) {
+    return res.status(400).json({ error: 'Pickup, drop-off, service date and a calculated travel estimate are required.' });
+  }
+
   const db = readDB();
   const quote = {
     id: 'QDR-' + Date.now().toString(36).toUpperCase(),
     createdAt: new Date().toISOString(),
     status: 'New',
-    ...body
+    ...body,
+    minimumHours
   };
   db.quotes.unshift(quote);
   writeDB(db);
